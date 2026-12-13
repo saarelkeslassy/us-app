@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>הוצאות משותפות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.62);
+      --tertiary: rgba(235, 235, 245, 0.34);
+      --separator: rgba(84, 84, 88, 0.36);
+      --teal: #64d2ff;
+      --teal-soft: rgba(100, 210, 255, 0.16);
+      --green: #30d158;
+      --btn-text: #000000;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --tertiary: rgba(60, 60, 67, 0.36);
+      --separator: rgba(60, 60, 67, 0.18);
+      --teal: #007aff;
+      --teal-soft: rgba(0, 122, 255, 0.12);
+      --green: #1e8e3e;
+      --btn-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 36px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; }
+    .back-link { text-decoration: none; color: var(--teal); font-size: 1.05rem; font-weight: 500; }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--teal);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .title-row { display: flex; align-items: center; justify-content: space-between; }
+    h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; }
+
+    .sync-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(48, 209, 88, 0.16);
+      color: var(--green);
+    }
+
+    .balance-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .balance-main { font-size: 1.35rem; font-weight: 800; color: var(--teal); }
+    .balance-sub { font-size: 0.84rem; color: var(--secondary); font-variant-numeric: tabular-nums; }
+
+    .composer-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 15px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+
+    .ios-input, .ios-select {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--teal);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .grouped {
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 0.5px solid var(--separator);
+    }
+
+    .exp-row {
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .exp-row:not(:last-child) { border-bottom: 0.5px solid var(--separator); }
+    .exp-title { font-size: 0.98rem; font-weight: 700; }
+    .exp-meta { font-size: 0.78rem; color: var(--secondary); margin-top: 2px; }
+    .exp-amount { font-size: 1.05rem; font-weight: 800; color: var(--teal); font-variant-numeric: tabular-nums; }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--tertiary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <button class="pill-btn" id="themeBtn">Dark</button>
+    </div>
+
+    <div class="title-row">
+      <h1>הוצאות משותפות</h1>
+      <span class="sync-badge">חי • Live</span>
+    </div>
+
+    <div class="balance-card">
+      <div class="balance-main" id="balanceMain">מאוזן לגמרי ✓</div>
+      <div class="balance-sub" id="balanceSub">סה״כ הוצאות: 0 ₪</div>
+    </div>
+
+    <form class="composer-card" id="expForm">
+      <div class="row-2">
+        <input type="text" id="expTitle" class="ios-input" placeholder="על מה שילמנו? (למשל: סופר / טאפאס)" required />
+        <input type="number" step="0.01" id="expAmount" class="ios-input" placeholder="סכום" required />
+      </div>
+      <div class="row-2">
+        <select id="expCurrency" class="ios-select">
+          <option value="₪">₪ שקל</option>
+          <option value="€">€ יורו (ברצלונה)</option>
+        </select>
+        <select id="expPaidBy" class="ios-select">
+          <option value="סער">שולם ע״י: סער</option>
+          <option value="מאיה">שולם ע״י: מאיה</option>
+        </select>
+      </div>
+      <select id="expCat" class="ios-select">
+        <option value="בית וקניות">🏠 בית וקניות</option>
+        <option value="ברצלונה 2026">✈️ ברצלונה 2026</option>
+        <option value="מסעדות ויין">🍷 מסעדות ויין</option>
+        <option value="חשבונות ודירה">⚡ חשבונות ודירה</option>
+      </select>
+      <button type="submit" class="primary-btn">הוסף הוצאה</button>
+    </form>
+
+    <div class="grouped" id="expList"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const THEME_KEY = "us_app_theme";
+    const firebaseConfig = {
+  apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+  authDomain: "us-app-77241.firebaseapp.com",
+  projectId: "us-app-77241",
+  storageBucket: "us-app-77241.firebasestorage.app",
+  messagingSenderId: "1005681816851",
+  appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+  measurementId: "G-HL1TP228T0"
+};
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "Dark" : "Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colRef = collection(db, "coupleExpenses");
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    onSnapshot(query(colRef, orderBy("createdAtMs", "desc")), (snap) => {
+      const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      const listEl = document.getElementById("expList");
+
+      let saarIls = 0, mayaIls = 0, saarEur = 0, mayaEur = 0;
+      rows.forEach(r => {
+        const amt = Number(r.amount) || 0;
+        if (r.currency === "€") {
+          if (r.paidBy === "סער") saarEur += amt; else mayaEur += amt;
+        } else {
+          if (r.paidBy === "סער") saarIls += amt; else mayaIls += amt;
+        }
+      });
+
+      const diffIls = (saarIls - mayaIls) / 2;
+      const diffEur = (saarEur - mayaEur) / 2;
+      const parts = [];
+      if (Math.abs(diffIls) >= 0.5) {
+        parts.push(diffIls > 0 ? `מאיה חייבת לסער ${diffIls.toFixed(0)} ₪` : `סער חייב למאיה ${Math.abs(diffIls).toFixed(0)} ₪`);
+      }
+      if (Math.abs(diffEur) >= 0.5) {
+        parts.push(diffEur > 0 ? `מאיה חייבת לסער ${diffEur.toFixed(1)} €` : `סער חייב למאיה ${Math.abs(diffEur).toFixed(1)} €`);
+      }
+
+      document.getElementById("balanceMain").textContent = parts.length ? parts.join(" • ") : "מאוזנים לגמרי ✓";
+      document.getElementById("balanceSub").textContent = `סה״כ: ${(saarIls + mayaIls).toFixed(0)} ₪ | ${(saarEur + mayaEur).toFixed(1)} €`;
+
+      if (!rows.length) {
+        listEl.innerHTML = `<div class="exp-row"><div class="exp-meta">אין הוצאות רשומות עדיין.</div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      rows.forEach((r) => {
+        const div = document.createElement("div");
+        div.className = "exp-row";
+        div.innerHTML = `
+          <div>
+            <div class="exp-title">${escapeHtml(r.title)}</div>
+            <div class="exp-meta">${escapeHtml(r.category || "")} • שולם ע״י ${escapeHtml(r.paidBy)}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="exp-amount">${Number(r.amount).toFixed(r.currency === "€" ? 1 : 0)} ${escapeHtml(r.currency || "₪")}</span>
+            <button type="button" class="del-btn">מחק</button>
+          </div>
+        `;
+        div.querySelector(".del-btn").addEventListener("click", () => deleteDoc(doc(db, "coupleExpenses", r.id)));
+        listEl.appendChild(div);
+      });
+    });
+
+    document.getElementById("expForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("expTitle").value.trim();
+      const amount = parseFloat(document.getElementById("expAmount").value);
+      const currency = document.getElementById("expCurrency").value;
+      const paidBy = document.getElementById("expPaidBy").value;
+      const category = document.getElementById("expCat").value;
+      if (!title || Number.isNaN(amount)) return;
+      await addDoc(colRef, { title, amount, currency, paidBy, category, createdAtMs: Date.now() });
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

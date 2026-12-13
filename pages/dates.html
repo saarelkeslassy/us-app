@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>דייטים, מסעדות וצפייה</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.62);
+      --tertiary: rgba(235, 235, 245, 0.34);
+      --separator: rgba(84, 84, 88, 0.36);
+      --orange: #ff9f0a;
+      --orange-soft: rgba(255, 159, 10, 0.16);
+      --green: #30d158;
+      --green-soft: rgba(48, 209, 88, 0.16);
+      --btn-text: #000000;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --tertiary: rgba(60, 60, 67, 0.36);
+      --separator: rgba(60, 60, 67, 0.18);
+      --orange: #c93400;
+      --orange-soft: rgba(201, 52, 0, 0.12);
+      --green: #1e8e3e;
+      --green-soft: rgba(30, 142, 62, 0.12);
+      --btn-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 36px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--orange);
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--orange);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; }
+
+    .sync-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .roulette-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 15px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .roulette-result {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--orange);
+      min-height: 26px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--orange);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .composer-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 15px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+    }
+
+    .ios-input, .ios-select {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--secondary);
+      border: 0.5px solid var(--separator);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--orange-soft);
+      color: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .grouped {
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 0.5px solid var(--separator);
+    }
+
+    .spot-row {
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .spot-row:not(:last-child) {
+      border-bottom: 0.5px solid var(--separator);
+    }
+
+    .spot-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #000;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .spot-row.visited .check-circle {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .spot-title { font-size: 1rem; font-weight: 700; }
+    .spot-row.visited .spot-title { text-decoration: line-through; color: var(--tertiary); }
+
+    .spot-meta {
+      font-size: 0.8rem;
+      color: var(--secondary);
+      margin-top: 3px;
+    }
+
+    .tag-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: var(--orange);
+      display: inline-block;
+      margin-bottom: 3px;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--tertiary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <button class="pill-btn" id="themeBtn">Dark</button>
+    </div>
+
+    <div class="title-row">
+      <h1>דייטים וצפייה</h1>
+      <span class="sync-badge">חי • Live</span>
+    </div>
+
+    <div class="roulette-card">
+      <div style="font-size:0.84rem;color:var(--secondary);font-weight:600;">לא מצליחים להחליט מה עושים הערב?</div>
+      <div class="roulette-result" id="rouletteOut">לחצו להגרלה מתוך הרשימה הפתוחה</div>
+      <button type="button" class="primary-btn" id="spinBtn">🎲 הגרל רעיון לערב</button>
+    </div>
+
+    <form class="composer-card" id="spotForm">
+      <div class="row-2">
+        <input type="text" id="spotName" class="ios-input" placeholder="שם מסעדה / בר יין / סרט / סדרה" required />
+        <select id="spotCat" class="ios-select">
+          <option value="בר יין / מסעדה">🍷 בר יין / מסעדה</option>
+          <option value="סרט / סדרה">🎬 סרט / סדרה</option>
+          <option value="רעיון לדייט">✨ רעיון לדייט</option>
+        </select>
+      </div>
+      <input type="text" id="spotNote" class="ios-input" placeholder="הערה (למשל: מקבל סיבוס / שכונה / המלצה)" />
+      <button type="submit" class="primary-btn">הוסף לרשימה המשותפת</button>
+    </form>
+
+    <div class="filter-bar" id="filterBar">
+      <button type="button" class="chip active" data-cat="הכל">הכל</button>
+      <button type="button" class="chip" data-cat="בר יין / מסעדה">🍷 מסעדות ויין</button>
+      <button type="button" class="chip" data-cat="סרט / סדרה">🎬 סרטים וסדרות</button>
+      <button type="button" class="chip" data-cat="רעיון לדייט">✨ דייטים</button>
+      <button type="button" class="chip" data-cat="open">עוד לא היינו</button>
+    </div>
+
+    <div class="grouped" id="spotsList"></div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const THEME_KEY = "us_app_theme";
+    const firebaseConfig = {
+  apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+  authDomain: "us-app-77241.firebaseapp.com",
+  projectId: "us-app-77241",
+  storageBucket: "us-app-77241.firebasestorage.app",
+  messagingSenderId: "1005681816851",
+  appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+  measurementId: "G-HL1TP228T0"
+};
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "Dark" : "Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colRef = collection(db, "coupleDates");
+
+    let items = [];
+    let activeCat = "הכל";
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function render() {
+      const listEl = document.getElementById("spotsList");
+      const filtered = items.filter(it => {
+        if (activeCat === "open") return !it.visited;
+        if (activeCat !== "הכל") return it.category === activeCat;
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="spot-row"><div class="spot-meta">הרשימה ריקה כרגע. הוסיפו מסעדה, בר יין או סדרה למעלה.</div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      filtered.forEach((it) => {
+        const row = document.createElement("div");
+        row.className = `spot-row ${it.visited ? "visited" : ""}`;
+        row.innerHTML = `
+          <div class="spot-left">
+            <div class="check-circle">${it.visited ? "✓" : ""}</div>
+            <div>
+              <span class="tag-pill">${escapeHtml(it.category || "דייט")}</span>
+              <div class="spot-title">${escapeHtml(it.name)}</div>
+              ${it.note ? `<div class="spot-meta">${escapeHtml(it.note)}</div>` : ""}
+            </div>
+          </div>
+          <button type="button" class="del-btn">מחק</button>
+        `;
+        row.querySelector(".spot-left").addEventListener("click", () => {
+          updateDoc(doc(db, "coupleDates", it.id), { visited: !it.visited });
+        });
+        row.querySelector(".del-btn").addEventListener("click", () => {
+          deleteDoc(doc(db, "coupleDates", it.id));
+        });
+        listEl.appendChild(row);
+      });
+    }
+
+    onSnapshot(query(colRef, orderBy("createdAtMs", "desc")), (snap) => {
+      items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      render();
+    });
+
+    document.querySelectorAll("#filterBar .chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll("#filterBar .chip").forEach(x => x.classList.remove("active"));
+        c.classList.add("active");
+        activeCat = c.dataset.cat;
+        render();
+      });
+    });
+
+    document.getElementById("spinBtn").addEventListener("click", () => {
+      const pool = items.filter(i => !i.visited);
+      const out = document.getElementById("rouletteOut");
+      if (!pool.length) {
+        out.textContent = "הוסיפו קודם כמה רעיונות פתוחים לרשימה ✨";
+        return;
+      }
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      out.textContent = `🎉 נבחר: ${pick.name} (${pick.category})`;
+    });
+
+    document.getElementById("spotForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("spotName").value.trim();
+      const category = document.getElementById("spotCat").value;
+      const note = document.getElementById("spotNote").value.trim();
+      if (!name) return;
+      await addDoc(colRef, { name, category, note, visited: false, createdAtMs: Date.now() });
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

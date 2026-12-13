@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>דופק זוגי ושאלה יומית</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.62);
+      --tertiary: rgba(235, 235, 245, 0.34);
+      --separator: rgba(84, 84, 88, 0.36);
+      --pink: #ff375f;
+      --pink-soft: rgba(255, 55, 95, 0.16);
+      --green: #30d158;
+      --btn-text: #ffffff;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --tertiary: rgba(60, 60, 67, 0.36);
+      --separator: rgba(60, 60, 67, 0.18);
+      --pink: #d70040;
+      --pink-soft: rgba(215, 0, 64, 0.12);
+      --green: #1e8e3e;
+      --btn-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 36px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; }
+    .back-link { text-decoration: none; color: var(--pink); font-size: 1.05rem; font-weight: 500; }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--pink);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; }
+
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-caption { font-size: 0.82rem; font-weight: 700; color: var(--secondary); }
+
+    .ping-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .ping-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: none;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ping-btn:active { background: var(--pink-soft); color: var(--pink); }
+
+    .last-ping {
+      font-size: 0.86rem;
+      color: var(--pink);
+      font-weight: 700;
+      text-align: center;
+      background: var(--pink-soft);
+      padding: 8px 12px;
+      border-radius: 12px;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .ios-textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      min-height: 76px;
+      outline: none;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--pink);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .answer-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .answer-who { font-weight: 800; color: var(--pink); margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <button class="pill-btn" id="themeBtn">Dark</button>
+    </div>
+
+    <h1>דופק זוגי</h1>
+
+    <!-- One-tap Pings -->
+    <div class="card">
+      <div class="card-caption">פינג מהיר בנגיעה אחת</div>
+      <div class="last-ping" id="lastPingText">שלחו פינג ראשון להיום ❤️</div>
+      <div class="ping-grid">
+        <button type="button" class="ping-btn" data-ping="חושב/ת עלייך ❤️">❤️ חושב/ת עלייך</button>
+        <button type="button" class="ping-btn" data-ping="בא לי יין הערב 🥂">🥂 בא לי יין הערב</button>
+        <button type="button" class="ping-btn" data-ping="יצאתי לדרך 🚗">🚗 יצאתי לדרך</button>
+        <button type="button" class="ping-btn" data-ping="מה אוכלים הערב? 🍝">🍝 מה אוכלים הערב?</button>
+      </div>
+    </div>
+
+    <!-- Daily Question (Unlocks when both answer) -->
+    <div class="card">
+      <div class="card-caption">השאלה היומית (נפתחת כששניכם עונים)</div>
+      <div class="question-text" id="dailyQuestion"></div>
+      <textarea id="myAnswerInput" class="ios-textarea" placeholder="התשובה שלך (תוסתר עד שגם הצד השני יענה)..."></textarea>
+      <button type="button" class="primary-btn" id="saveAnswerBtn">שלח תשובה</button>
+      <div id="answersReveal" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const THEME_KEY = "us_app_theme";
+    const ME_KEY = "us_app_active_person";
+    const firebaseConfig = {
+  apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+  authDomain: "us-app-77241.firebaseapp.com",
+  projectId: "us-app-77241",
+  storageBucket: "us-app-77241.firebasestorage.app",
+  messagingSenderId: "1005681816851",
+  appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+  measurementId: "G-HL1TP228T0"
+};
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "Dark" : "Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+
+    const questions = [
+      "מה הדבר הראשון שבא לך לעשות כשנוחתים בברצלונה?",
+      "איזו ארוחה שהכנו בבית הכי זכורה לך לטובה?",
+      "אם היינו טסים מחר לסופ״ש ספונטני, איזה יעד היית בוחר/ת?",
+      "מה רגע קטן מהשבוע האחרון שעשה לך טוב?",
+      "איזה מסעדה או בר יין בא לנו לנסות החודש?"
+    ];
+    const dayIndex = Math.floor(Date.now() / 86400000);
+    const todayKey = `day_${dayIndex}`;
+    document.getElementById("dailyQuestion").textContent = questions[dayIndex % questions.length];
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const pingDocRef = doc(db, "couplePulse", "latestPing");
+    const qDocRef = doc(db, "couplePulse", todayKey);
+
+    onSnapshot(pingDocRef, (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+      document.getElementById("lastPingText").textContent = `${d.from}: ${d.text} (${d.timeLabel || ""})`;
+    });
+
+    document.querySelectorAll(".ping-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const me = localStorage.getItem(ME_KEY) || "סער";
+        const now = new Date();
+        const timeLabel = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        await setDoc(pingDocRef, { from: me, text: btn.dataset.ping, timeLabel, updatedAtMs: Date.now() });
+      });
+    });
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    onSnapshot(qDocRef, (snap) => {
+      const revealEl = document.getElementById("answersReveal");
+      if (!snap.exists()) {
+        revealEl.innerHTML = "";
+        return;
+      }
+      const data = snap.data();
+      const hasSaar = Boolean(data.saar);
+      const hasMaya = Boolean(data.maya);
+
+      if (hasSaar && hasMaya) {
+        revealEl.innerHTML = `
+          <div class="answer-box"><div class="answer-who">סער:</div><div>${escapeHtml(data.saar)}</div></div>
+          <div class="answer-box"><div class="answer-who">מאיה:</div><div>${escapeHtml(data.maya)}</div></div>
+        `;
+      } else {
+        const whoAnswered = hasSaar ? "סער כבר ענה" : (hasMaya ? "מאיה כבר ענתה" : "");
+        revealEl.innerHTML = whoAnswered
+          ? `<div class="answer-box" style="color:var(--secondary)">${whoAnswered} – התשובות ייחשפו ברגע שגם הצד השני יענה 🔒</div>`
+          : "";
+      }
+    });
+
+    document.getElementById("saveAnswerBtn").addEventListener("click", async () => {
+      const val = document.getElementById("myAnswerInput").value.trim();
+      if (!val) return;
+      const me = localStorage.getItem(ME_KEY) || "סער";
+      const field = me === "מאיה" ? "maya" : "saar";
+      await setDoc(qDocRef, { [field]: val }, { merge: true });
+      document.getElementById("myAnswerInput").value = "";
+    });
+  </script>
+</body>
+</html>
