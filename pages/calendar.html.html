@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>לוח שנה משותף</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.62);
+      --tertiary: rgba(235, 235, 245, 0.34);
+      --separator: rgba(84, 84, 88, 0.36);
+      --coral: #ff453a;
+      --coral-soft: rgba(255, 69, 58, 0.16);
+      --green: #30d158;
+      --btn-text: #ffffff;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --tertiary: rgba(60, 60, 67, 0.36);
+      --separator: rgba(60, 60, 67, 0.18);
+      --coral: #d70015;
+      --coral-soft: rgba(215, 0, 21, 0.12);
+      --green: #1e8e3e;
+      --btn-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 32px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--coral);
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--coral);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .sync-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--secondary);
+    }
+
+    .sync-badge.live {
+      background: rgba(48, 209, 88, 0.16);
+      color: var(--green);
+    }
+
+    .section-caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      padding-inline: 10px;
+      margin-bottom: 6px;
+    }
+
+    .composer-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ios-input, .ios-select {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .ios-input::placeholder { color: var(--secondary); }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      flex: 1;
+      background: var(--coral);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--secondary);
+      border: 0.5px solid var(--separator);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--coral-soft);
+      color: var(--coral);
+      border-color: var(--coral);
+    }
+
+    .events-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .event-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 15px 16px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .event-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .owner-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    .event-time {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .event-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .event-note {
+      font-size: 0.88rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--tertiary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .toast {
+      font-size: 0.82rem;
+      color: var(--coral);
+      text-align: center;
+      min-height: 18px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <button class="pill-btn" id="themeBtn">מצב: Dark</button>
+    </div>
+
+    <div class="title-row">
+      <h1>לוח שנה</h1>
+      <span class="sync-badge" id="syncBadge">מצב מקומי</span>
+    </div>
+
+    <div>
+      <div class="section-caption">הוספת אירוע או ייבוא מ-Apple Calendar (.ics)</div>
+      <form class="composer-card" id="eventForm">
+        <div class="row-2">
+          <select id="eventOwner" class="ios-select">
+            <option value="משותף">משותף (סער ומאיה)</option>
+            <option value="סער">סער</option>
+            <option value="מאיה">מאיה</option>
+          </select>
+          <input type="datetime-local" id="eventStart" class="ios-input" required />
+        </div>
+        <input type="text" id="eventTitle" class="ios-input" placeholder="שם האירוע (למשל: טיסה לברצלונה)" required />
+        <input type="text" id="eventNote" class="ios-input" placeholder="מיקום או הערה קצרה" />
+        <div class="btn-row">
+          <button type="submit" class="primary-btn">הוסף אירוע</button>
+          <label class="secondary-btn" for="icsInput">ייבוא .ics</label>
+          <input type="file" id="icsInput" accept=".ics,text/calendar" style="display:none;" />
+        </div>
+        <div class="toast" id="toastMsg"></div>
+      </form>
+    </div>
+
+    <div class="filter-row" id="filterRow">
+      <button type="button" class="chip active" data-filter="הכל">הכל</button>
+      <button type="button" class="chip" data-filter="משותף">משותף</button>
+      <button type="button" class="chip" data-filter="סער">סער</button>
+      <button type="button" class="chip" data-filter="מאיה">מאיה</button>
+    </div>
+
+    <div>
+      <div class="section-caption">אירועים קרובים</div>
+      <div class="events-list" id="eventsList"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const THEME_KEY = "us_app_theme";
+    const LOCAL_KEY = "us_app_local_calendar_v1";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+      authDomain: "us-app-77241.firebaseapp.com",
+      projectId: "us-app-77241",
+      storageBucket: "us-app-77241.firebasestorage.app",
+      messagingSenderId: "1005681816851",
+      appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+      measurementId: "G-HL1TP228T0"
+    };
+
+    const isFirebaseConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
+
+    const defaultEvents = [
+      {
+        id: "bcn-flight-2026",
+        owner: "משותף",
+        title: "טיסה לברצלונה ✈️",
+        note: "המראה ב-10:05 • סופ״ש חורפי בברצלונה",
+        startMs: new Date("2026-12-17T10:05:00+02:00").getTime()
+      }
+    ];
+
+    let activeEvents = [];
+    let currentFilter = "הכל";
+    let isCloudMode = false;
+    let db = null;
+    let colRef = null;
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "מצב: Dark" : "מצב: Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatEventDate(ms) {
+      const d = new Date(Number(ms) || Date.now());
+      return d.toLocaleString("he-IL", {
+        weekday: "short",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function loadLocal() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
+        return Array.isArray(saved) && saved.length ? saved : defaultEvents;
+      } catch {
+        return defaultEvents;
+      }
+    }
+
+    function saveLocal(items) {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
+    }
+
+    function render() {
+      const listEl = document.getElementById("eventsList");
+      const filtered = activeEvents.filter(ev => currentFilter === "הכל" || ev.owner === currentFilter);
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="event-card"><div class="event-note">אין אירועים להצגה בקטגוריה זו.</div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(ev => `
+        <div class="event-card">
+          <div class="event-top">
+            <span class="owner-pill">${escapeHtml(ev.owner || "משותף")}</span>
+            <span class="event-time">${escapeHtml(formatEventDate(ev.startMs))}</span>
+            <button type="button" class="del-btn" data-id="${escapeHtml(ev.id)}">מחק</button>
+          </div>
+          <div class="event-title">${escapeHtml(ev.title)}</div>
+          ${ev.note ? `<div class="event-note">${escapeHtml(ev.note)}</div>` : ""}
+        </div>
+      `).join("");
+
+      listEl.querySelectorAll(".del-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.id;
+          if (isCloudMode && colRef) {
+            await deleteDoc(doc(db, "sharedCalendar", id));
+          } else {
+            activeEvents = activeEvents.filter(item => item.id !== id);
+            saveLocal(activeEvents);
+            render();
+          }
+          showToast("האירוע נמחק");
+        });
+      });
+    }
+
+    async function saveEventItem(item) {
+      if (isCloudMode && colRef) {
+        await addDoc(colRef, item);
+      } else {
+        activeEvents.push({ id: `ev-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, ...item });
+        activeEvents.sort((a, b) => a.startMs - b.startMs);
+        saveLocal(activeEvents);
+        render();
+      }
+    }
+
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      colRef = collection(db, "sharedCalendar");
+      isCloudMode = true;
+
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = "חי • Live";
+      badge.classList.add("live");
+
+      onSnapshot(query(colRef, orderBy("startMs", "asc")), (snap) => {
+        activeEvents = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      });
+    } else {
+      activeEvents = loadLocal();
+      render();
+    }
+
+    document.querySelectorAll("#filterRow .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#filterRow .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        render();
+      });
+    });
+
+    document.getElementById("eventForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const owner = document.getElementById("eventOwner").value;
+      const startVal = document.getElementById("eventStart").value;
+      const title = document.getElementById("eventTitle").value.trim();
+      const note = document.getElementById("eventNote").value.trim();
+      if (!title || !startVal) return;
+
+      await saveEventItem({
+        owner,
+        title,
+        note,
+        startMs: new Date(startVal).getTime()
+      });
+
+      e.target.reset();
+      showToast("האירוע נשמר");
+    });
+
+    function parseIcsDate(raw) {
+      const clean = (raw || "").trim().replace(/^.*:/, "");
+      const m = clean.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);
+      if (!m) return Date.now();
+      const [, y, mo, d, h = "09", mi = "00", s = "00", z] = m;
+      return z
+        ? Date.UTC(+y, +mo - 1, +d, +h, +mi, +s)
+        : new Date(+y, +mo - 1, +d, +h, +mi, +s).getTime();
+    }
+
+    document.getElementById("icsInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const text = await file.text();
+      const blocks = text.split("BEGIN:VEVENT").slice(1);
+      const owner = document.getElementById("eventOwner").value;
+      let count = 0;
+
+      for (const block of blocks) {
+        const summaryMatch = block.match(/SUMMARY[^:]*:([^\r\n]+)/i);
+        const dtStartMatch = block.match(/DTSTART[^:]*:([^\r\n]+)/i);
+        const locMatch = block.match(/LOCATION[^:]*:([^\r\n]+)/i);
+        if (!summaryMatch) continue;
+
+        await saveEventItem({
+          owner,
+          title: summaryMatch[1].replace(/\\,/g, ",").replace(/\\n/g, " ").trim(),
+          note: locMatch ? locMatch[1].replace(/\\,/g, ",").trim() : "יובא מ-Apple Calendar",
+          startMs: parseIcsDate(dtStartMatch?.[1])
+        });
+        count++;
+      }
+
+      e.target.value = "";
+      showToast(count ? `יובאו ${count} אירועים` : "לא נמצאו אירועים בקובץ");
+    });
+  </script>
+</body>
+</html>
