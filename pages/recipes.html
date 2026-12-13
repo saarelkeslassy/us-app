@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>מתכונים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.62);
+      --tertiary: rgba(235, 235, 245, 0.34);
+      --separator: rgba(84, 84, 88, 0.36);
+      --green: #30d158;
+      --green-soft: rgba(48, 209, 88, 0.16);
+      --btn-text: #000000;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --tertiary: rgba(60, 60, 67, 0.36);
+      --separator: rgba(60, 60, 67, 0.18);
+      --green: #1e8e3e;
+      --green-soft: rgba(30, 142, 62, 0.12);
+      --btn-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 32px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--green);
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--green);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .sync-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--secondary);
+    }
+
+    .sync-badge.live {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .search-bar {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-bar::placeholder { color: var(--secondary); }
+
+    .section-caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      padding-inline: 10px;
+      margin-bottom: 6px;
+    }
+
+    .composer-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ios-input, .ios-textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .ios-textarea {
+      min-height: 76px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .ios-input::placeholder, .ios-textarea::placeholder {
+      color: var(--secondary);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .primary-btn {
+      flex: 1;
+      background: var(--green);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toast {
+      font-size: 0.82rem;
+      color: var(--green);
+      text-align: center;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    .grouped-card {
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 0.5px solid var(--separator);
+    }
+
+    .recipe-item {
+      padding: 15px 16px;
+    }
+
+    .recipe-item:not(:last-child) {
+      border-bottom: 0.5px solid var(--separator);
+    }
+
+    .recipe-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .recipe-name { font-size: 1.05rem; font-weight: 700; }
+
+    .recipe-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .recipe-pill {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--tertiary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .recipe-sub {
+      font-size: 0.84rem;
+      color: var(--secondary);
+      margin-top: 4px;
+    }
+
+    .recipe-body {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 0.5px solid var(--separator);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .recipe-item.open .recipe-body { display: block; }
+    .recipe-body h4 { color: var(--green); font-size: 0.88rem; margin: 8px 0 4px; }
+    .recipe-body ul, .recipe-body ol { padding-right: 18px; }
+
+    .ext-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--surface);
+      color: var(--green);
+      padding: 14px;
+      border-radius: 14px;
+      border: 0.5px solid var(--separator);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <button class="pill-btn" id="themeBtn">מצב: Dark</button>
+    </div>
+
+    <div class="title-row">
+      <h1>מתכונים</h1>
+      <span class="sync-badge" id="syncBadge">מצב מקומי</span>
+    </div>
+
+    <input type="search" id="searchBox" class="search-bar" placeholder="חיפוש מתכון או מרכיב" />
+
+    <div>
+      <div class="section-caption">הוספת מתכון משותף</div>
+      <form class="composer-card" id="recipeForm">
+        <input type="text" id="recTitle" class="ios-input" placeholder="שם המנה (למשל: חרירה מרוקאית)" required />
+        <input type="text" id="recTag" class="ios-input" placeholder="קטגוריה (למשל: מרק, איטלקי, פסטה)" />
+        <input type="text" id="recMeta" class="ios-input" placeholder="פרטים קצרים (זמן הכנה / התאמת יין)" />
+        <textarea id="recIngredients" class="ios-textarea" placeholder="מצרכים (שורה לכל מצרך)" required></textarea>
+        <textarea id="recSteps" class="ios-textarea" placeholder="שלבי הכנה (שורה לכל שלב)" required></textarea>
+        <div class="btn-row">
+          <button type="submit" class="primary-btn">שמור מתכון</button>
+          <button type="button" class="secondary-btn" id="copyJsonBtn">העתק JSON</button>
+        </div>
+        <div class="toast" id="toastMsg"></div>
+      </form>
+    </div>
+
+    <div>
+      <div class="section-caption">רשימת המתכונים</div>
+      <div class="grouped-card" id="recipesList"></div>
+    </div>
+
+    <a class="ext-btn" href="https://saarelkeslassy.github.io/recipe-book/" target="_blank" rel="noopener">
+      פתיחת ספר המתכונים המלא
+    </a>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const THEME_KEY = "us_app_theme";
+    const LOCAL_KEY = "us_app_local_recipes_v1";
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+  authDomain: "us-app-77241.firebaseapp.com",
+  projectId: "us-app-77241",
+  storageBucket: "us-app-77241.firebasestorage.app",
+  messagingSenderId: "1005681816851",
+  appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+  measurementId: "G-HL1TP228T0"
+};
+
+    const isFirebaseConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
+
+    const defaultRecipes = [
+      {
+        id: "seed-amatriciana",
+        title: "פסטה אמטריצ׳יאנה",
+        tag: "איטלקי",
+        meta: "25 דקות • גואנצ׳לה, פקורינו רומאנו ועגבניות מקולפות",
+        ingredients: [
+          "250 גרם בוקאטיני או ריגטוני",
+          "120 גרם גואנצ׳לה חתוך לרצועות",
+          "400 גרם עגבניות מקולפות שלמות מעוכות ביד",
+          "60 גרם פקורינו רומאנו מגורר דק",
+          "פלפל שחור גרוס גס וקורט צ׳ילי"
+        ],
+        steps: [
+          "מזהיבים את הגואנצ׳לה במחבת קרה על אש בינונית עד שהשומן ניגר והנתחים פריכים.",
+          "מוסיפים פלפל שחור ועגבניות מעוכות ומבשלים כ-12 דקות.",
+          "מבשלים את הפסטה דקה פחות מהזמן המצוין ומעבירים למחבת עם מעט ממי הבישול.",
+          "מכבים להבה, מערבבים פנימה פקורינו וגואנצ׳לה ומגישים מיד."
+        ],
+        createdAtMs: 2
+      },
+      {
+        id: "seed-chestnuts",
+        title: "ערמונים ופיסטוקים קלויים",
+        tag: "נשנוש ערב",
+        meta: "20 דקות • קל להכנה",
+        ingredients: [
+          "ערמונים טריים חרוצים בצורת X",
+          "פיסטוקים קלופים טבעיים",
+          "מלח גס"
+        ],
+        steps: [
+          "קולים ערמונים ב-200 מעלות כ-15–18 דקות עד שהקליפה נפתחת.",
+          "קולים פיסטוקים במחבת יבשה 3–4 דקות ומתבלים במלח גס."
+        ],
+        createdAtMs: 1
+      }
+    ];
+
+    let activeRecipes = [];
+    let isCloudMode = false;
+    let db = null;
+    let colRef = null;
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "מצב: Dark" : "מצב: Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadLocal() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
+        return Array.isArray(saved) ? saved : defaultRecipes;
+      } catch {
+        return defaultRecipes;
+      }
+    }
+
+    function saveLocal(items) {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
+    }
+
+    function render() {
+      const term = document.getElementById("searchBox").value.trim().toLowerCase();
+      const listEl = document.getElementById("recipesList");
+      listEl.innerHTML = "";
+
+      const filtered = activeRecipes.filter(r =>
+        (r.title || "").toLowerCase().includes(term) ||
+        (r.tag || "").toLowerCase().includes(term) ||
+        (r.ingredients || []).some(i => i.toLowerCase().includes(term))
+      );
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="recipe-item"><div class="recipe-sub">לא נמצאו מתכונים תואמים.</div></div>`;
+        return;
+      }
+
+      filtered.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "recipe-item";
+        div.innerHTML = `
+          <div class="recipe-head">
+            <div>
+              <div class="recipe-name">${escapeHtml(r.title)}</div>
+              <div class="recipe-sub">${escapeHtml(r.meta || "")}</div>
+            </div>
+            <div class="recipe-right">
+              <span class="recipe-pill">${escapeHtml(r.tag || "מתכון")}</span>
+              <button type="button" class="del-btn" title="מחק מתכון">מחק</button>
+            </div>
+          </div>
+          <div class="recipe-body">
+            <h4>מצרכים</h4>
+            <ul>${(r.ingredients || []).map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
+            <h4>הכנה</h4>
+            <ol>${(r.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+          </div>
+        `;
+
+        div.querySelector(".recipe-head").addEventListener("click", (e) => {
+          if (e.target.classList.contains("del-btn")) return;
+          div.classList.toggle("open");
+        });
+
+        div.querySelector(".del-btn").addEventListener("click", async (e) => {
+          e.stopPropagation();
+          if (isCloudMode && colRef) {
+            await deleteDoc(doc(db, "recipes", r.id));
+          } else {
+            activeRecipes = activeRecipes.filter(item => item.id !== r.id);
+            saveLocal(activeRecipes);
+            render();
+          }
+          showToast("המתכון נמחק");
+        });
+
+        listEl.appendChild(div);
+      });
+    }
+
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      colRef = collection(db, "recipes");
+      isCloudMode = true;
+
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = "חי • Live";
+      badge.classList.add("live");
+
+      onSnapshot(query(colRef, orderBy("createdAtMs", "desc")), (snap) => {
+        activeRecipes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      });
+    } else {
+      activeRecipes = loadLocal();
+      render();
+    }
+
+    document.getElementById("searchBox").addEventListener("input", render);
+
+    document.getElementById("recipeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("recTitle").value.trim();
+      const tag = document.getElementById("recTag").value.trim() || "כללי";
+      const meta = document.getElementById("recMeta").value.trim();
+      const ingredients = document.getElementById("recIngredients").value
+        .split("\n").map(s => s.trim()).filter(Boolean);
+      const steps = document.getElementById("recSteps").value
+        .split("\n").map(s => s.trim()).filter(Boolean);
+
+      if (!title || !ingredients.length || !steps.length) return;
+
+      const item = {
+        title,
+        tag,
+        meta,
+        ingredients,
+        steps,
+        createdAtMs: Date.now()
+      };
+
+      if (isCloudMode && colRef) {
+        await addDoc(colRef, item);
+        showToast("המתכון נשמר ומופיע אצל שניכם");
+      } else {
+        activeRecipes.unshift({ id: `rec-${Date.now()}`, ...item });
+        saveLocal(activeRecipes);
+        render();
+        showToast("נשמר מקומית");
+      }
+
+      e.target.reset();
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify({ recipes: activeRecipes }, null, 2));
+        showToast("ה-JSON של המתכונים הועתק");
+      } catch {
+        showToast("לא ניתן להעתיק אוטומטית");
+      }
+    });
+  </script>
+</body>
+</html>

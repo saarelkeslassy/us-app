@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>המלצות יין</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.62);
+      --separator: rgba(84, 84, 88, 0.36);
+      --purple: #bf5af2;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --separator: rgba(60, 60, 67, 0.18);
+      --purple: #8944ab;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 32px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--purple);
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--purple);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--secondary);
+      margin-top: -10px;
+    }
+
+    .grouped {
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 0.5px solid var(--separator);
+    }
+
+    .wine-row {
+      padding: 15px 16px;
+    }
+
+    .wine-row:not(:last-child) {
+      border-bottom: 0.5px solid var(--separator);
+    }
+
+    .wine-title { font-size: 1.05rem; font-weight: 700; }
+    .wine-region { font-size: 0.82rem; font-weight: 600; color: var(--purple); margin-top: 2px; }
+    .wine-notes { font-size: 0.88rem; color: var(--secondary); margin-top: 5px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <button class="pill-btn" id="themeBtn">מצב: Dark</button>
+    </div>
+
+    <h1>המלצות יין</h1>
+    <p class="subtitle">לבן ורוזה יבשים, קלילים, חדים ומינרליים עם חמיצות גבוהה</p>
+
+    <div class="grouped">
+      <div class="wine-row">
+        <div class="wine-title">ויניו ורדה (Vinho Verde) – אלבריניו / לוריירו / ארינטו</div>
+        <div class="wine-region">צפון פורטוגל</div>
+        <div class="wine-notes">יבש, רענן, הדרי וקליל עם חמיצות חיה – מעולה ליד טאפאס ודגים.</div>
+      </div>
+      <div class="wine-row">
+        <div class="wine-title">שאבלי (Chablis)</div>
+        <div class="wine-region">בורגון, צרפת</div>
+        <div class="wine-notes">שארדונה יבש ומינרלי מאוד (אבן גיר/מלוח) ללא כבדות של עץ, חד ומדויק.</div>
+      </div>
+      <div class="wine-row">
+        <div class="wine-title">אסיריטיקו וולקני (Assyrtiko)</div>
+        <div class="wine-region">סנטוריני / יוון</div>
+        <div class="wine-notes">חמיצות גבוהה, מליחות ומינרליות בולטת שנשארים רעננים גם במנות עשירות.</div>
+      </div>
+      <div class="wine-row">
+        <div class="wine-title">לבנים וולקניים מהאיים האזוריים</div>
+        <div class="wine-region">האיים האזוריים, פורטוגל</div>
+        <div class="wine-notes">יבשים, חדים ומלאי אופי בזלתי/ימי שמתאימים בול לסגנון המשותף.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEME_KEY = "us_app_theme";
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "מצב: Dark" : "מצב: Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+  </script>
+</body>
+</html>

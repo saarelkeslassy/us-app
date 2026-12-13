@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>טיולים</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.62);
+      --tertiary: rgba(235, 235, 245, 0.34);
+      --separator: rgba(84, 84, 88, 0.36);
+      --sky: #64d2ff;
+      --sky-soft: rgba(100, 210, 255, 0.16);
+      --amber: #ff9f0a;
+      --btn-text: #000000;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --tertiary: rgba(60, 60, 67, 0.36);
+      --separator: rgba(60, 60, 67, 0.18);
+      --sky: #007aff;
+      --sky-soft: rgba(0, 122, 255, 0.12);
+      --amber: #c93400;
+      --btn-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 32px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--sky);
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--sky);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .sync-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--secondary);
+    }
+
+    .sync-badge.live {
+      background: var(--sky-soft);
+      color: var(--sky);
+    }
+
+    .caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      padding-inline: 10px;
+      margin-bottom: 6px;
+    }
+
+    .composer-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ios-input, .ios-textarea, .ios-select {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+    }
+
+    .ios-textarea {
+      min-height: 72px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    .ios-input::placeholder, .ios-textarea::placeholder {
+      color: var(--secondary);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .primary-btn {
+      flex: 1;
+      background: var(--sky);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .secondary-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toast {
+      font-size: 0.82rem;
+      color: var(--sky);
+      text-align: center;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    .trips-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 16px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-meta { font-size: 0.84rem; font-weight: 600; color: var(--sky); }
+    .card-meta.upcoming { color: var(--amber); }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--tertiary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .card-title { font-size: 1.1rem; font-weight: 700; }
+    .card-desc { font-size: 0.9rem; color: var(--secondary); line-height: 1.5; }
+
+    .bullets {
+      padding-right: 18px;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .inline-action {
+      margin-top: 4px;
+      text-decoration: none;
+      color: var(--amber);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <button class="pill-btn" id="themeBtn">מצב: Dark</button>
+    </div>
+
+    <div class="title-row">
+      <h1>טיולים</h1>
+      <span class="sync-badge" id="syncBadge">מצב מקומי</span>
+    </div>
+
+    <div>
+      <div class="caption">הוספת יעד או פריט לתכנון</div>
+      <form class="composer-card" id="tripForm">
+        <input type="text" id="tripTitle" class="ios-input" placeholder="יעד או רעיון (למשל: יפן או סופ״ש ברומא)" required />
+        <input type="text" id="tripDates" class="ios-input" placeholder="תאריכים או חלון זמן (למשל: 17.12.2026 או אביב)" />
+        <select id="tripStatus" class="ios-select">
+          <option value="idea">רעיון / תכנון</option>
+          <option value="upcoming">קרוב</option>
+          <option value="done">ארכיון / הושלם</option>
+        </select>
+        <textarea id="tripDesc" class="ios-textarea" placeholder="תיאור קצר"></textarea>
+        <textarea id="tripHighlights" class="ios-textarea" placeholder="נקודות עניין / מקומות (שורה לכל פריט)"></textarea>
+        <div class="btn-row">
+          <button type="submit" class="primary-btn">שמור פריט</button>
+          <button type="button" class="secondary-btn" id="copyJsonBtn">העתק JSON</button>
+        </div>
+        <div class="toast" id="toastMsg"></div>
+      </form>
+    </div>
+
+    <div>
+      <div class="caption">הטיולים והתכנונים שלנו</div>
+      <div class="trips-list" id="tripsList"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const THEME_KEY = "us_app_theme";
+    const LOCAL_KEY = "us_app_local_trips_v1";
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+  authDomain: "us-app-77241.firebaseapp.com",
+  projectId: "us-app-77241",
+  storageBucket: "us-app-77241.firebasestorage.app",
+  messagingSenderId: "1005681816851",
+  appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+  measurementId: "G-HL1TP228T0"
+};
+
+    const isFirebaseConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
+
+    const defaultTrips = [
+      {
+        id: "seed-bcn",
+        title: "ברצלונה, ספרד",
+        dates: "17.12.2026 (המראה 10:05) – 20.12.2026",
+        status: "upcoming",
+        desc: "סופ״ש חורפי עם חברים, טאפאס, יין ושוטטות רגלית בעיר.",
+        highlights: [
+          "לינה: Catalonia Hotels & Resorts",
+          "רובע גותי, אל בורן, לה בוקריה וברי יין"
+        ],
+        hasCountdownLink: true,
+        createdAtMs: 3
+      },
+      {
+        id: "seed-winter",
+        title: "אתונה או בודפשט",
+        dates: "חורף",
+        status: "idea",
+        desc: "חופשה קצרה לאווירת חורף, אוכל טוב וסיורים בעיר.",
+        highlights: [],
+        createdAtMs: 2
+      },
+      {
+        id: "seed-portugal",
+        title: "פורטוגל: דורו, מדיירה, האזוריים וליסבון",
+        dates: "09.09.2026 – 30.09.2026",
+        status: "done",
+        desc: "עמק הדורו ויום הנישואין ב-Quinta do Tedo, מסלולי הליכה ולבאדות במדיירה, סאו מיגל וליסבון.",
+        highlights: [],
+        createdAtMs: 1
+      }
+    ];
+
+    let activeTrips = [];
+    let isCloudMode = false;
+    let db = null;
+    let colRef = null;
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "מצב: Dark" : "מצב: Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadLocal() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
+        return Array.isArray(saved) ? saved : defaultTrips;
+      } catch {
+        return defaultTrips;
+      }
+    }
+
+    function saveLocal(items) {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
+    }
+
+    function render() {
+      const container = document.getElementById("tripsList");
+      container.innerHTML = "";
+
+      if (!activeTrips.length) {
+        container.innerHTML = `<div class="card"><div class="card-desc">עדיין אין פריטים ברשימה.</div></div>`;
+        return;
+      }
+
+      activeTrips.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "card";
+        const metaClass = t.status === "upcoming" ? "card-meta upcoming" : "card-meta";
+        const bulletsHtml = Array.isArray(t.highlights) && t.highlights.length
+          ? `<ul class="bullets">${t.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`
+          : "";
+        const countdownHtml = t.hasCountdownLink
+          ? `<a href="barcelona.html" class="inline-action">פתיחת הספירה לאחור ›</a>`
+          : "";
+
+        div.innerHTML = `
+          <div class="card-top">
+            <span class="${metaClass}">${escapeHtml(t.dates || "")}</span>
+            <button type="button" class="del-btn" title="מחק פריט">מחק</button>
+          </div>
+          <div class="card-title">${escapeHtml(t.title)}</div>
+          ${t.desc ? `<p class="card-desc">${escapeHtml(t.desc)}</p>` : ""}
+          ${bulletsHtml}
+          ${countdownHtml}
+        `;
+
+        div.querySelector(".del-btn").addEventListener("click", async () => {
+          if (isCloudMode && colRef) {
+            await deleteDoc(doc(db, "trips", t.id));
+          } else {
+            activeTrips = activeTrips.filter(item => item.id !== t.id);
+            saveLocal(activeTrips);
+            render();
+          }
+          showToast("הפריט נמחק");
+        });
+
+        container.appendChild(div);
+      });
+    }
+
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      colRef = collection(db, "trips");
+      isCloudMode = true;
+
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = "חי • Live";
+      badge.classList.add("live");
+
+      onSnapshot(query(colRef, orderBy("createdAtMs", "desc")), (snap) => {
+        activeTrips = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      });
+    } else {
+      activeTrips = loadLocal();
+      render();
+    }
+
+    document.getElementById("tripForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("tripTitle").value.trim();
+      const dates = document.getElementById("tripDates").value.trim();
+      const status = document.getElementById("tripStatus").value;
+      const desc = document.getElementById("tripDesc").value.trim();
+      const highlights = document.getElementById("tripHighlights").value
+        .split("\n").map(s => s.trim()).filter(Boolean);
+
+      if (!title) return;
+
+      const item = {
+        title,
+        dates,
+        status,
+        desc,
+        highlights,
+        createdAtMs: Date.now()
+      };
+
+      if (isCloudMode && colRef) {
+        await addDoc(colRef, item);
+        showToast("הפריט נשמר ומופיע אצל שניכם");
+      } else {
+        activeTrips.unshift({ id: `trip-${Date.now()}`, ...item });
+        saveLocal(activeTrips);
+        render();
+        showToast("נשמר מקומית");
+      }
+
+      e.target.reset();
+    });
+
+    document.getElementById("copyJsonBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify({ trips: activeTrips }, null, 2));
+        showToast("ה-JSON של הטיולים הועתק");
+      } catch {
+        showToast("לא ניתן להעתיק אוטומטית");
+      }
+    });
+  </script>
+</body>
+</html>
