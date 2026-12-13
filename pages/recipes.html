@@ -275,15 +275,137 @@
 
     .ext-btn {
       display: block;
+      width: 100%;
       text-align: center;
-      text-decoration: none;
       background: var(--surface);
       color: var(--green);
       padding: 14px;
       border-radius: 14px;
       border: 0.5px solid var(--separator);
-      font-weight: 600;
+      font-family: inherit;
+      font-weight: 700;
       font-size: 0.96rem;
+      cursor: pointer;
+    }
+
+    .ext-btn:active { opacity: 0.8; }
+
+    /* Full Book Modal */
+    .book-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: var(--bg);
+      color: var(--text);
+      overflow-y: auto;
+      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 40px);
+    }
+
+    .book-modal.open {
+      display: flex;
+      justify-content: center;
+    }
+
+    .book-inner {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .book-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .book-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .close-btn {
+      background: var(--surface-2);
+      color: var(--green);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--secondary);
+      border: 0.5px solid var(--separator);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green);
+    }
+
+    .book-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 18px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .book-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .book-card h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .book-card h4 {
+      color: var(--green);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .book-card ul, .book-card ol {
+      padding-right: 18px;
+      font-size: 0.92rem;
+      line-height: 1.58;
+    }
+
+    .book-tip {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 12px;
+      line-height: 1.45;
     }
   </style>
 </head>
@@ -322,9 +444,18 @@
       <div class="grouped-card" id="recipesList"></div>
     </div>
 
-    <a class="ext-btn" href="https://saarelkeslassy.github.io/recipe-book/" target="_blank" rel="noopener">
-      פתיחת ספר המתכונים המלא
-    </a>
+    <button type="button" class="ext-btn" id="openBookBtn">פתיחת ספר המתכונים המלא</button>
+  </div>
+
+  <div class="book-modal" id="bookModal" aria-hidden="true">
+    <div class="book-inner">
+      <div class="book-top">
+        <h2 class="book-title">ספר המתכונים המלא</h2>
+        <button type="button" class="close-btn" id="closeBookBtn">סגור</button>
+      </div>
+      <div class="filter-chips" id="filterChips"></div>
+      <div id="bookCardsContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+    </div>
   </div>
 
   <script type="module">
@@ -341,26 +472,26 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const THEME_KEY = "us_app_theme";
-    const LOCAL_KEY = "us_app_local_recipes_v1";
+    const LOCAL_KEY = "us_app_local_recipes_v2";
 
     const firebaseConfig = {
-  apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
-  authDomain: "us-app-77241.firebaseapp.com",
-  projectId: "us-app-77241",
-  storageBucket: "us-app-77241.firebasestorage.app",
-  messagingSenderId: "1005681816851",
-  appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
-  measurementId: "G-HL1TP228T0"
-};
+      apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+      authDomain: "us-app-77241.firebaseapp.com",
+      projectId: "us-app-77241",
+      storageBucket: "us-app-77241.firebasestorage.app",
+      messagingSenderId: "1005681816851",
+      appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+      measurementId: "G-HL1TP228T0"
+    };
 
     const isFirebaseConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
 
-    const defaultRecipes = [
+    const savedRecipesCatalog = [
       {
-        id: "seed-amatriciana",
+        id: "saved-amatriciana",
         title: "פסטה אמטריצ׳יאנה",
         tag: "איטלקי",
-        meta: "25 דקות • גואנצ׳לה, פקורינו רומאנו ועגבניות מקולפות",
+        meta: "25 דקות • קלאסיקה רומאית",
         ingredients: [
           "250 גרם בוקאטיני או ריגטוני",
           "120 גרם גואנצ׳לה חתוך לרצועות",
@@ -374,10 +505,11 @@
           "מבשלים את הפסטה דקה פחות מהזמן המצוין ומעבירים למחבת עם מעט ממי הבישול.",
           "מכבים להבה, מערבבים פנימה פקורינו וגואנצ׳לה ומגישים מיד."
         ],
-        createdAtMs: 2
+        tip: "להימנע מהוספת מלח מוגזמת בתחילת הבישול – הגואנצ׳לה והפקורינו כבר מלוחים מאוד.",
+        createdAtMs: 4
       },
       {
-        id: "seed-chestnuts",
+        id: "saved-chestnuts",
         title: "ערמונים ופיסטוקים קלויים",
         tag: "נשנוש ערב",
         meta: "20 דקות • קל להכנה",
@@ -390,12 +522,54 @@
           "קולים ערמונים ב-200 מעלות כ-15–18 דקות עד שהקליפה נפתחת.",
           "קולים פיסטוקים במחבת יבשה 3–4 דקות ומתבלים במלח גס."
         ],
+        tip: "מומלץ לקלף את הערמונים כשהם עדיין חמימים מעט לנוחות מקסימלית.",
+        createdAtMs: 3
+      },
+      {
+        id: "saved-harira",
+        title: "חרירה מרוקאית",
+        tag: "מרק",
+        meta: "מסורתי • מרק עשיר ומחמם",
+        ingredients: [
+          "נתחי בקר או עוף לקוביות קטנות",
+          "חומוס מבושל או מושרה מראש ועדשים חומות/ירוקות",
+          "עגבניות בשלות מרוסקות, בצל, סלרי, כוסברה ופטרוזיליה קצוצה",
+          "כורכום, ג׳ינג׳ר, קינמון, כמון, פלפל שחור, שמן זית ומלח",
+          "מעט קמח או אטריות דקות להסמכה עדינה"
+        ],
+        steps: [
+          "מאדים בצל, סלרי והנתחים בשמן זית עם התבלינים לפתיחת ארומות.",
+          "מוסיפים עגבניות מרוסקות, חומוס, עדשים ומים ומבשלים עד שהנתחים והקטניות רכים.",
+          "מסמיכים בעדינות עם רביכת קמח/מים או אטריות דקות, מוסיפים עשבי תיבול טריים ומגישים עם לימון."
+        ],
+        tip: "פלח לימון טרי בצלחת מאזן ומאיר את כל עומק התבלינים.",
+        createdAtMs: 2
+      },
+      {
+        id: "saved-shoyu-ramen",
+        title: "ראמן שויו (4 מנות)",
+        tag: "אסייתי",
+        meta: "4 מנות • ציר עוף, שויו וביצים רכות",
+        ingredients: [
+          "4 מנות אטריות ראמן טריות או יבשות",
+          "ציר עוף עשיר עם שום, ג׳ינג׳ר ובצל ירוק",
+          "רוטב סויה (שויו) ומעט מירין לתיבול הציר והשרייה",
+          "4 ביצים רכות (6.5 דקות בישול ומי קרח) מושרות בסויה/מירין",
+          "תוספות: נתחי עוף צלוי או פטריות, בצל ירוק ונורי"
+        ],
+        steps: [
+          "מכינים את הציר עם ארומטיקה ומאזנים טעמים עם שויו ומירין.",
+          "מבשלים את הביצים הרכות, מקלפים ומשרים בקרור.",
+          "מבשלים את האטריות לפי ההוראות, מסננים ומסדרים בקערות עם הציר החם והתוספות."
+        ],
+        tip: "להוסיף מלח נוסף רק אחרי טעימת הציר עם השויו והביצים המושרות כדי לא להמליח יתר על המידה.",
         createdAtMs: 1
       }
     ];
 
     let activeRecipes = [];
     let isCloudMode = false;
+    let selectedCategory = "הכל";
     let db = null;
     let colRef = null;
 
@@ -426,15 +600,81 @@
     function loadLocal() {
       try {
         const saved = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
-        return Array.isArray(saved) ? saved : defaultRecipes;
+        return Array.isArray(saved) && saved.length ? saved : savedRecipesCatalog;
       } catch {
-        return defaultRecipes;
+        return savedRecipesCatalog;
       }
     }
 
     function saveLocal(items) {
       localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
     }
+
+    function getBookCombinedRecipes() {
+      const seenTitles = new Set();
+      const combined = [];
+      [...activeRecipes, ...savedRecipesCatalog].forEach((r) => {
+        const key = (r.title || "").trim().toLowerCase();
+        if (key && !seenTitles.has(key)) {
+          seenTitles.add(key);
+          combined.push(r);
+        }
+      });
+      return combined;
+    }
+
+    function renderBookModal() {
+      const all = getBookCombinedRecipes();
+      const categories = ["הכל", ...new Set(all.map(r => r.tag || "כללי"))];
+      const chipsEl = document.getElementById("filterChips");
+      chipsEl.innerHTML = "";
+
+      categories.forEach((cat) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `chip ${selectedCategory === cat ? "active" : ""}`;
+        b.textContent = cat;
+        b.addEventListener("click", () => {
+          selectedCategory = cat;
+          renderBookModal();
+        });
+        chipsEl.appendChild(b);
+      });
+
+      const list = selectedCategory === "הכל"
+        ? all
+        : all.filter(r => (r.tag || "כללי") === selectedCategory);
+
+      const container = document.getElementById("bookCardsContainer");
+      container.innerHTML = list.map((r) => `
+        <article class="book-card">
+          <div class="book-card-head">
+            <h3>${escapeHtml(r.title)}</h3>
+            <span class="recipe-pill">${escapeHtml(r.tag || "מתכון")}</span>
+          </div>
+          ${r.meta ? `<div class="recipe-sub">${escapeHtml(r.meta)}</div>` : ""}
+          <h4>מצרכים</h4>
+          <ul>${(r.ingredients || []).map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
+          <h4>שלבי הכנה</h4>
+          <ol>${(r.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+          ${r.tip ? `<div class="book-tip">טיפ: ${escapeHtml(r.tip)}</div>` : ""}
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("openBookBtn").addEventListener("click", () => {
+      selectedCategory = "הכל";
+      renderBookModal();
+      const modal = document.getElementById("bookModal");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    });
+
+    document.getElementById("closeBookBtn").addEventListener("click", () => {
+      const modal = document.getElementById("bookModal");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    });
 
     function render() {
       const term = document.getElementById("searchBox").value.trim().toLowerCase();
@@ -448,7 +688,7 @@
       );
 
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="recipe-item"><div class="recipe-sub">לא נמצאו מתכונים תואמים.</div></div>`;
+        listEl.innerHTML = `<div class="recipe-item"><div class="recipe-sub">אין עדיין מתכונים ברשימה החיה. לחץ למטה על ״פתיחת ספר המתכונים המלא״ או הוסף מתכון חדש למעלה.</div></div>`;
         return;
       }
 
@@ -471,6 +711,7 @@
             <ul>${(r.ingredients || []).map(i => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
             <h4>הכנה</h4>
             <ol>${(r.steps || []).map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+            ${r.tip ? `<div class="book-tip" style="margin-top:10px;">טיפ: ${escapeHtml(r.tip)}</div>` : ""}
           </div>
         `;
 
@@ -508,6 +749,9 @@
       onSnapshot(query(colRef, orderBy("createdAtMs", "desc")), (snap) => {
         activeRecipes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         render();
+        if (document.getElementById("bookModal").classList.contains("open")) {
+          renderBookModal();
+        }
       });
     } else {
       activeRecipes = loadLocal();
@@ -552,8 +796,8 @@
 
     document.getElementById("copyJsonBtn").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(JSON.stringify({ recipes: activeRecipes }, null, 2));
-        showToast("ה-JSON של המתכונים הועתק");
+        await navigator.clipboard.writeText(JSON.stringify({ recipes: getBookCombinedRecipes() }, null, 2));
+        showToast("ה-JSON של ספר המתכונים הועתק");
       } catch {
         showToast("לא ניתן להעתיק אוטומטית");
       }
