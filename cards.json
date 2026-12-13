@@ -1,0 +1,45 @@
+{
+  "updatedAt": "2026-12-13",
+  "cards": [
+    {
+      "id": "barcelona-2026",
+      "title": "ברצלונה 2026",
+      "subtitle": "הספירה לאחור לטיסה ב-17.12 בשעה 10:05 + זריקות מורל",
+      "badge": "חי עכשיו",
+      "badgeType": "live",
+      "url": "pages/barcelona.html"
+    },
+    {
+      "id": "recipes-book",
+      "title": "מתכונים",
+      "subtitle": "אמטריצ׳יאנה, ערמונים ופיסטוקים קלויים וגישה לספר המלא",
+      "badge": "מתעדכן",
+      "badgeType": "default",
+      "url": "pages/recipes.html"
+    },
+    {
+      "id": "trips-planner",
+      "title": "טיולים",
+      "subtitle": "ברצלונה הקרובה, רעיונות לחורף וארכיון פורטוגל",
+      "badge": "מסלולים",
+      "badgeType": "default",
+      "url": "pages/trips.html"
+    },
+    {
+      "id": "couple-notes",
+      "title": "פתק זוגי",
+      "subtitle": "הודעות, תזכורות קטנות והפתעות שמשאירים אחד לשנייה",
+      "badge": "חדש",
+      "badgeType": "default",
+      "url": "pages/notes.html"
+    },
+    {
+      "id": "wine-picks",
+      "title": "המלצות יין",
+      "subtitle": "לבן ורוזה יבשים, קלילים, חדים ומינרליים עם חמיצות גבוהה",
+      "badge": "חדש",
+      "badgeType": "default",
+      "url": "pages/wines.html"
+    }
+  ]
+}

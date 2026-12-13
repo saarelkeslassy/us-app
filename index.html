@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="סער ומאיה" />
+  <title>סער ומאיה</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="https://em-content.zobj.net/source/apple/391/sparkles_2728.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-system: #000000;
+      --bg-elevated: #1c1c1e;
+      --bg-elevated-2: #2c2c2e;
+      --separator: rgba(84, 84, 88, 0.36);
+      --label-primary: #ffffff;
+      --label-secondary: rgba(235, 235, 245, 0.62);
+      --label-tertiary: rgba(235, 235, 245, 0.34);
+      --ios-amber: #ff9f0a;
+      --ios-blue: #0a84ff;
+    }
+
+    html[data-theme="normal"] {
+      --bg-system: #f2f2f7;
+      --bg-elevated: #ffffff;
+      --bg-elevated-2: #e5e5ea;
+      --separator: rgba(60, 60, 67, 0.18);
+      --label-primary: #000000;
+      --label-secondary: rgba(60, 60, 67, 0.68);
+      --label-tertiary: rgba(60, 60, 67, 0.36);
+      --ios-amber: #c93400;
+      --ios-blue: #007aff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg-system);
+      color: var(--label-primary);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 32px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ios-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .nav-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding-top: 8px;
+    }
+
+    .large-title {
+      font-size: 2.125rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+    }
+
+    .subtitle-line {
+      font-size: 0.9375rem;
+      color: var(--label-secondary);
+      margin-top: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      background: var(--bg-elevated-2);
+      color: var(--ios-blue);
+      border: none;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .pill-btn:active {
+      opacity: 0.65;
+      transform: scale(0.96);
+    }
+
+    .section-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--label-secondary);
+      padding-inline: 12px;
+    }
+
+    .grouped-list {
+      background: var(--bg-elevated);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 0.5px solid var(--separator);
+    }
+
+    .ios-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      transition: background-color 0.14s ease;
+    }
+
+    .ios-row:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 60px;
+      left: 0;
+      height: 0.5px;
+      background: var(--separator);
+    }
+
+    .ios-row:active {
+      background: var(--bg-elevated-2);
+    }
+
+    .app-icon-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .row-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .row-title {
+      font-size: 1.03rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .live-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 159, 10, 0.18);
+      color: var(--ios-amber);
+    }
+
+    .row-subtitle {
+      font-size: 0.85rem;
+      color: var(--label-secondary);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .row-live-count {
+      margin-top: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ios-amber);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chevron {
+      color: var(--label-tertiary);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .footnote {
+      font-size: 0.8rem;
+      color: var(--label-tertiary);
+      padding-inline: 12px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="ios-container">
+    <header class="nav-header">
+      <div>
+        <h1 class="large-title">סער ומאיה</h1>
+        <p class="subtitle-line">המרחב המשותף שלנו • עדכונים חיים</p>
+      </div>
+      <div class="header-actions">
+        <button class="pill-btn" id="themeBtn">מצב: Dark</button>
+        <button class="pill-btn" id="refreshBtn">רענון</button>
+      </div>
+    </header>
+
+    <section class="section-group">
+      <div class="section-caption">העמודים שלנו</div>
+      <div class="grouped-list" id="cardsContainer"></div>
+    </section>
+
+    <p class="footnote">
+      כדי לשמור כאפליקציה על מסך הבית ב-Safari: לחצו על כפתור השיתוף (↑) ובחרו ״הוסף למסך הבית״.
+    </p>
+  </div>
+
+  <script>
+    const THEME_KEY = "us_app_theme";
+    const targetBcn = new Date("2026-12-17T10:05:00+02:00").getTime();
+
+    const iconMap = {
+      "barcelona-2026": { emoji: "✈️", bg: "linear-gradient(180deg, #ffb340 0%, #ff9500 100%)" },
+      "recipes-book": { emoji: "🍝", bg: "linear-gradient(180deg, #34d75e 0%, #248a3d 100%)" },
+      "trips-planner": { emoji: "🌍", bg: "linear-gradient(180deg, #32ade6 0%, #007aff 100%)" },
+      "couple-notes": { emoji: "💌", bg: "linear-gradient(180deg, #ff6b8b 0%, #ff2d55 100%)" },
+      "wine-picks": { emoji: "🥂", bg: "linear-gradient(180deg, #bf5af2 0%, #8944ab 100%)" }
+    };
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      const btn = document.getElementById("themeBtn");
+      btn.textContent = theme === "dark" ? "מצב: Dark" : "מצב: Normal";
+    }
+
+    function toggleTheme() {
+      const current = localStorage.getItem(THEME_KEY) || "dark";
+      applyTheme(current === "dark" ? "normal" : "dark");
+    }
+
+    function formatLiveSnippet() {
+      const diff = targetBcn - Date.now();
+      if (diff <= 0) return "ממריאים לברצלונה 🥂";
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      return `${d}י׳ • ${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")} להמראה`;
+    }
+
+    async function loadCards() {
+      const container = document.getElementById("cardsContainer");
+      try {
+        const res = await fetch(`cards.json?t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        container.innerHTML = "";
+
+        data.cards.forEach((card) => {
+          const a = document.createElement("a");
+          a.className = "ios-row";
+          a.href = card.url;
+
+          const icon = iconMap[card.id] || {
+            emoji: "✨",
+            bg: "linear-gradient(180deg, #5e5ce6 0%, #3634a3 100%)"
+          };
+          const isBcn = card.id === "barcelona-2026";
+
+          a.innerHTML = `
+            <div class="app-icon-tile" style="background:${icon.bg}">${icon.emoji}</div>
+            <div class="row-body">
+              <div class="row-top">
+                <span class="row-title">${card.title}</span>
+                ${card.badgeType === "live" ? `<span class="live-pill">${card.badge}</span>` : ""}
+              </div>
+              <div class="row-subtitle">${card.subtitle}</div>
+              ${isBcn ? `<div class="row-live-count" id="liveMiniTimer">${formatLiveSnippet()}</div>` : ""}
+            </div>
+            <span class="chevron">‹</span>
+          `;
+          container.appendChild(a);
+        });
+      } catch (e) {
+        container.innerHTML = `<div class="ios-row"><div class="row-body"><div class="row-subtitle">שגיאה בטעינת העמודים. נסו לרענן.</div></div></div>`;
+      }
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+    document.getElementById("refreshBtn").addEventListener("click", loadCards);
+    loadCards();
+    setInterval(() => {
+      const el = document.getElementById("liveMiniTimer");
+      if (el) el.textContent = formatLiveSnippet();
+    }, 1000);
+  </script>
+</body>
+</html>

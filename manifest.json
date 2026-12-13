@@ -1,0 +1,23 @@
+{
+  "name": "סער ומאיה",
+  "short_name": "סער ומאיה",
+  "description": "המרחב המשותף שלנו באייפון • ספירה לאחור, מתכונים ותכנוני טיולים",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "dir": "rtl",
+  "lang": "he",
+  "icons": [
+    {
+      "src": "https://em-content.zobj.net/source/apple/391/sparkles_2728.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://em-content.zobj.net/source/apple/391/sparkles_2728.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
