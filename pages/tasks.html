@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>משימות ותזכורות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --surface-3: #3a3a3c;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.64);
+      --tertiary: rgba(235, 235, 245, 0.36);
+      --separator: rgba(84, 84, 88, 0.38);
+      --indigo: #5e5ce6;
+      --indigo-soft: rgba(94, 92, 230, 0.2);
+      --orange: #ff9f0a;
+      --orange-soft: rgba(255, 159, 10, 0.18);
+      --red: #ff453a;
+      --red-soft: rgba(255, 69, 58, 0.16);
+      --green: #30d158;
+      --green-soft: rgba(48, 209, 88, 0.16);
+      --blue: #0a84ff;
+      --blue-soft: rgba(10, 132, 255, 0.18);
+      --pink: #ff375f;
+      --pink-soft: rgba(255, 55, 95, 0.18);
+      --btn-text: #ffffff;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --surface-3: #d1d1d6;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --tertiary: rgba(60, 60, 67, 0.38);
+      --separator: rgba(60, 60, 67, 0.18);
+      --indigo: #5856d6;
+      --indigo-soft: rgba(88, 86, 214, 0.12);
+      --orange: #c93400;
+      --orange-soft: rgba(201, 52, 0, 0.12);
+      --red: #d70015;
+      --red-soft: rgba(215, 0, 21, 0.1);
+      --green: #1e8e3e;
+      --green-soft: rgba(30, 142, 62, 0.12);
+      --blue: #007aff;
+      --blue-soft: rgba(0, 122, 255, 0.12);
+      --pink: #d70040;
+      --pink-soft: rgba(215, 0, 64, 0.12);
+      --btn-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 40px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--indigo);
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--indigo);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active-notif {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .sync-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--secondary);
+    }
+
+    .sync-badge.live {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    /* Dashboard Summary Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 0.5px solid var(--separator);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .stat-box:active { transform: scale(0.97); }
+
+    .stat-num {
+      display: block;
+      font-size: 1.25rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+
+    .stat-num.red { color: var(--red); }
+    .stat-num.blue { color: var(--blue); }
+    .stat-num.pink { color: var(--pink); }
+    .stat-num.indigo { color: var(--indigo); }
+
+    .stat-lbl {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: 4px;
+    }
+
+    /* Profile Switcher */
+    .profile-bar {
+      background: var(--surface);
+      border: 0.5px solid var(--separator);
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .profile-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .profile-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .prof-btn {
+      border: none;
+      background: var(--surface-2);
+      color: var(--secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .prof-btn.active-saar {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .prof-btn.active-maya {
+      background: var(--pink-soft);
+      color: var(--pink);
+    }
+
+    .section-caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      padding-inline: 10px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .composer-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 15px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .segment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 7px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 4px;
+      padding-inline: 4px;
+    }
+
+    .ios-input, .ios-select, .ios-textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .ios-textarea {
+      min-height: 58px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+
+    .ios-input::placeholder, .ios-textarea::placeholder { color: var(--secondary); }
+
+    .quick-presets {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .preset-chip {
+      background: var(--surface-2);
+      color: var(--secondary);
+      border: none;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .preset-chip:active {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--indigo);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn:active { opacity: 0.85; transform: scale(0.99); }
+
+    .toast {
+      font-size: 0.82rem;
+      color: var(--indigo);
+      text-align: center;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 0.5px solid var(--separator);
+      border-radius: 12px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .chip {
+      background: var(--surface);
+      color: var(--secondary);
+      border: 0.5px solid var(--separator);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-family: inherit;
+      font-size: 0.79rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .chip.active {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: var(--indigo);
+    }
+
+    .tasks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 14px 15px;
+      border: 1px solid var(--separator);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .task-card.overdue {
+      border: 1.5px solid var(--red);
+      background: linear-gradient(180deg, var(--red-soft) 0%, var(--surface) 100%);
+    }
+
+    .task-card.urgent-priority:not(.overdue):not(.completed) {
+      border-right: 4px solid var(--orange);
+    }
+
+    .task-card.completed {
+      opacity: 0.74;
+    }
+
+    .check-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--indigo);
+      background: transparent;
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .task-card.overdue .check-btn { border-color: var(--red); }
+    .task-card.completed .check-btn { background: var(--green); border-color: var(--green); }
+
+    .task-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .task-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+
+    .badge.to-saar { background: var(--blue-soft); color: var(--blue); }
+    .badge.to-maya { background: var(--pink-soft); color: var(--pink); }
+    .badge.to-shared { background: var(--indigo-soft); color: var(--indigo); }
+
+    .badge.cat-pill {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .badge.repeat {
+      background: var(--surface-2);
+      color: var(--secondary);
+    }
+
+    .badge.urgent-pill {
+      background: var(--orange-soft);
+      color: var(--orange);
+    }
+
+    .badge.overdue-pill {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .task-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .task-card.completed .task-title {
+      text-decoration: line-through;
+      color: var(--secondary);
+    }
+
+    .task-notes {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+
+    .task-due {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .task-card.overdue .task-due { color: var(--red); }
+
+    .task-notif-info {
+      font-size: 0.75rem;
+      color: var(--tertiary);
+    }
+
+    .done-stamp {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 4px 9px;
+      border-radius: 8px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .mini-action-btn {
+      background: var(--surface-2);
+      color: var(--secondary);
+      border: none;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-action-btn:active {
+      color: var(--text);
+      background: var(--surface-3);
+    }
+
+    .mini-action-btn.del:active { color: var(--red); }
+
+    .clear-done-btn {
+      background: none;
+      border: none;
+      color: var(--indigo);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <div class="nav-actions">
+        <button class="pill-btn" id="notifPermBtn">הפעל התראות</button>
+        <button class="pill-btn" id="themeBtn">מצב: Dark</button>
+      </div>
+    </div>
+
+    <div class="title-row">
+      <h1>משימות ותזכורות</h1>
+      <span class="sync-badge" id="syncBadge">מצב מקומי</span>
+    </div>
+
+    <!-- Live Counters -->
+    <div class="stats-grid">
+      <div class="stat-box" data-quick-filter="overdue">
+        <span class="stat-num red" id="statOverdue">0</span>
+        <span class="stat-lbl">באיחור</span>
+      </div>
+      <div class="stat-box" data-quick-filter="to-saar">
+        <span class="stat-num blue" id="statSaar">0</span>
+        <span class="stat-lbl">לסער</span>
+      </div>
+      <div class="stat-box" data-quick-filter="to-maya">
+        <span class="stat-num pink" id="statMaya">0</span>
+        <span class="stat-lbl">למאיה</span>
+      </div>
+      <div class="stat-box" data-quick-filter="to-shared">
+        <span class="stat-num indigo" id="statShared">0</span>
+        <span class="stat-lbl">משותף</span>
+      </div>
+    </div>
+
+    <!-- Active User Identity -->
+    <div class="profile-bar">
+      <span class="profile-label">מי משתמש עכשיו במכשיר?</span>
+      <div class="profile-pills">
+        <button type="button" class="prof-btn" id="meSaarBtn">אני סער</button>
+        <button type="button" class="prof-btn" id="meMayaBtn">אני מאיה</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-caption">יצירת משימה או תזכורת חדשה</div>
+      <form class="composer-card" id="taskForm">
+        <div class="segment" role="group" aria-label="סוג פריט">
+          <button type="button" class="seg-btn active" data-kind="task">משימה</button>
+          <button type="button" class="seg-btn" data-kind="reminder">תזכורת</button>
+        </div>
+
+        <input type="text" id="taskTitle" class="ios-input" placeholder="כותרת (למשל: להזמין מקומות לערב או לקנות חול לחתולה)" required />
+        <textarea id="taskNotes" class="ios-textarea" placeholder="פרטים נוספים / רשימת קניות / קישור (אופציונלי)"></textarea>
+
+        <div class="row-3">
+          <div>
+            <label class="field-label" for="fromPerson">מאת</label>
+            <select id="fromPerson" class="ios-select">
+              <option value="סער">סער</option>
+              <option value="מאיה">מאיה</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="toPerson">עבור</label>
+            <select id="toPerson" class="ios-select">
+              <option value="מאיה">מאיה</option>
+              <option value="סער">סער</option>
+              <option value="משותף">שנינו</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="priorityLevel">דחיפות</label>
+            <select id="priorityLevel" class="ios-select">
+              <option value="normal">רגילה</option>
+              <option value="urgent">דחוף 🔥</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div>
+            <label class="field-label" for="categoryTag">קטגוריה</label>
+            <select id="categoryTag" class="ios-select">
+              <option value="בית">🏠 בית</option>
+              <option value="קניות">🛒 קניות</option>
+              <option value="טיול">✈️ טיול</option>
+              <option value="סידורים">📋 סידורים</option>
+              <option value="זוגי">❤️ זוגי</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="repeatRule">חזרתיות</label>
+            <select id="repeatRule" class="ios-select">
+              <option value="none">חד-פעמי</option>
+              <option value="daily">כל יום</option>
+              <option value="weekly">כל שבוע</option>
+              <option value="monthly">כל חודש</option>
+              <option value="yearly">כל שנה</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="customNotifyTime">התראה נוספת</label>
+            <input type="time" id="customNotifyTime" class="ios-input" />
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="dueDateTime">תאריך ושעה לביצוע</label>
+          <input type="datetime-local" id="dueDateTime" class="ios-input" required />
+        </div>
+
+        <div class="quick-presets">
+          <button type="button" class="preset-chip" data-preset="1h">+ שעה מעכשיו</button>
+          <button type="button" class="preset-chip" data-preset="tonight">היום 20:00</button>
+          <button type="button" class="preset-chip" data-preset="tomorrow">מחר 09:00</button>
+          <button type="button" class="preset-chip" data-preset="weekend">שישי 10:00</button>
+        </div>
+
+        <button type="submit" class="primary-btn">שמור משימה / תזכורת</button>
+        <div class="toast" id="toastMsg"></div>
+      </form>
+    </div>
+
+    <input type="search" id="searchInput" class="search-input" placeholder="חיפוש לפי שם, פרטים או קטגוריה..." />
+
+    <div class="filter-bar" id="typeFilterBar">
+      <button type="button" class="chip active" data-type="all">הכל</button>
+      <button type="button" class="chip" data-type="mine">המשימות שלי</button>
+      <button type="button" class="chip" data-type="to-saar">עבור סער</button>
+      <button type="button" class="chip" data-type="to-maya">עבור מאיה</button>
+      <button type="button" class="chip" data-type="to-shared">משותף</button>
+      <button type="button" class="chip" data-type="task">משימות</button>
+      <button type="button" class="chip" data-type="reminder">תזכורות</button>
+      <button type="button" class="chip" data-type="overdue">באיחור</button>
+      <button type="button" class="chip" data-type="open">פתוחות</button>
+      <button type="button" class="chip" data-type="done">בוצעו</button>
+    </div>
+
+    <div>
+      <div class="section-caption">
+        <span>רשימה בסדר עולה לפי מועד ביצוע</span>
+        <button type="button" class="clear-done-btn" id="clearDoneBtn">נקה שבוצעו</button>
+      </div>
+      <div class="tasks-list" id="tasksList"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const THEME_KEY = "us_app_theme";
+    const ME_KEY = "us_app_active_person";
+    const LOCAL_KEY = "us_app_local_tasks_v2";
+    const FIRED_NOTIFS_KEY = "us_app_fired_notifs_v2";
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+  authDomain: "us-app-77241.firebaseapp.com",
+  projectId: "us-app-77241",
+  storageBucket: "us-app-77241.firebasestorage.app",
+  messagingSenderId: "1005681816851",
+  appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+  measurementId: "G-HL1TP228T0"
+};
+
+    const isFirebaseConfigured = !firebaseConfig.apiKey.startsWith("YOUR_");
+
+    let activePerson = localStorage.getItem(ME_KEY) || "סער";
+    let selectedKind = "task";
+    let activeFilter = "all";
+    let activeTasks = [];
+    let isCloudMode = false;
+    let db = null;
+    let colRef = null;
+
+    const repeatLabels = {
+      none: "חד-פעמי",
+      daily: "כל יום",
+      weekly: "כל שבוע",
+      monthly: "כל חודש",
+      yearly: "כל שנה"
+    };
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "מצב: Dark" : "מצב: Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+
+    function syncPersonUI() {
+      const saarBtn = document.getElementById("meSaarBtn");
+      const mayaBtn = document.getElementById("meMayaBtn");
+      saarBtn.className = `prof-btn ${activePerson === "סער" ? "active-saar" : ""}`;
+      mayaBtn.className = `prof-btn ${activePerson === "מאיה" ? "active-maya" : ""}`;
+      document.getElementById("fromPerson").value = activePerson;
+      document.getElementById("toPerson").value = activePerson === "סער" ? "מאיה" : "סער";
+    }
+
+    document.getElementById("meSaarBtn").addEventListener("click", () => {
+      activePerson = "סער";
+      localStorage.setItem(ME_KEY, "סער");
+      syncPersonUI();
+      render();
+    });
+
+    document.getElementById("meMayaBtn").addEventListener("click", () => {
+      activePerson = "מאיה";
+      localStorage.setItem(ME_KEY, "מאיה");
+      syncPersonUI();
+      render();
+    });
+    syncPersonUI();
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function toLocalInputString(dateObj) {
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${dateObj.getFullYear()}-${pad(dateObj.getMonth() + 1)}-${pad(dateObj.getDate())}T${pad(dateObj.getHours())}:${pad(dateObj.getMinutes())}`;
+    }
+
+    // Default due time: next round hour
+    const defaultInitDate = new Date(Date.now() + 3600000);
+    defaultInitDate.setMinutes(0, 0, 0);
+    document.getElementById("dueDateTime").value = toLocalInputString(defaultInitDate);
+
+    document.querySelectorAll(".preset-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const now = new Date();
+        const preset = btn.dataset.preset;
+        if (preset === "1h") {
+          now.setHours(now.getHours() + 1);
+        } else if (preset === "tonight") {
+          now.setHours(20, 0, 0, 0);
+          if (now.getTime() < Date.now()) now.setDate(now.getDate() + 1);
+        } else if (preset === "tomorrow") {
+          now.setDate(now.getDate() + 1);
+          now.setHours(9, 0, 0, 0);
+        } else if (preset === "weekend") {
+          const day = now.getDay();
+          const diffToFri = (5 - day + 7) % 7 || 7;
+          now.setDate(now.getDate() + diffToFri);
+          now.setHours(10, 0, 0, 0);
+        }
+        document.getElementById("dueDateTime").value = toLocalInputString(now);
+      });
+    });
+
+    function formatDateTime(ms) {
+      const d = new Date(Number(ms));
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yyyy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const min = String(d.getMinutes()).padStart(2, "0");
+      return `${dd}.${mm}.${yyyy} • ${hh}:${min}`;
+    }
+
+    function computeNextOccurrenceMs(currentMs, rule) {
+      const d = new Date(Number(currentMs));
+      if (rule === "daily") d.setDate(d.getDate() + 1);
+      else if (rule === "weekly") d.setDate(d.getDate() + 7);
+      else if (rule === "monthly") d.setMonth(d.getMonth() + 1);
+      else if (rule === "yearly") d.setFullYear(d.getFullYear() + 1);
+      return d.getTime();
+    }
+
+    function updateNotifButtonUI() {
+      const btn = document.getElementById("notifPermBtn");
+      if (!("Notification" in window)) {
+        btn.textContent = "ללא התראות";
+        return;
+      }
+      if (Notification.permission === "granted") {
+        btn.textContent = "התראות 🔔";
+        btn.classList.add("active-notif");
+      } else if (Notification.permission === "denied") {
+        btn.textContent = "התראות חסומות";
+      } else {
+        btn.textContent = "הפעל התראות";
+      }
+    }
+
+    document.getElementById("notifPermBtn").addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        showToast("הדפדפן לא תומך בהתראות");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updateNotifButtonUI();
+      if (perm === "granted") {
+        new Notification("סער ומאיה", { body: "התראות המשימות והתזכורות הופעלו!" });
+      }
+    });
+    updateNotifButtonUI();
+
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedKind = btn.dataset.kind;
+      });
+    });
+
+    function setFilterChip(type) {
+      activeFilter = type;
+      document.querySelectorAll("#typeFilterBar .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.type === type);
+      });
+      render();
+    }
+
+    document.querySelectorAll("#typeFilterBar .chip").forEach((chip) => {
+      chip.addEventListener("click", () => setFilterChip(chip.dataset.type));
+    });
+
+    document.querySelectorAll(".stat-box").forEach((box) => {
+      box.addEventListener("click", () => setFilterChip(box.dataset.quickFilter));
+    });
+
+    document.getElementById("searchInput").addEventListener("input", render);
+
+    function loadLocal() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocal(items) {
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(items));
+    }
+
+    function downloadTaskIcs(task) {
+      const start = new Date(Number(task.dueMs));
+      const end = new Date(Number(task.dueMs) + 30 * 60000);
+      const fmtIcs = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const summary = `${task.kind === "reminder" ? "תזכורת" : "משימה"}: ${task.title} (${task.toPerson})`;
+      const desc = (task.notes || "").replace(/\n/g, "\\n");
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//SaarAndMaya//Tasks//HE",
+        "BEGIN:VEVENT",
+        `UID:us-app-${task.id}@saarelkeslassy.github.io`,
+        `DTSTAMP:${fmtIcs(new Date())}`,
+        `DTSTART:${fmtIcs(start)}`,
+        `DTEND:${fmtIcs(end)}`,
+        `SUMMARY:${summary}`,
+        `DESCRIPTION:${desc}`,
+        "BEGIN:VALARM",
+        "TRIGGER:-PT0M",
+        "ACTION:DISPLAY",
+        `DESCRIPTION:${summary}`,
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "reminder.ics";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast("קובץ לוח שנה/תזכורת ירד לאייפון");
+    }
+
+    async function snoozeTask(task, minutesToAdd) {
+      const base = Math.max(Date.now(), Number(task.dueMs));
+      const newDueMs = base + minutesToAdd * 60000;
+      if (isCloudMode && db) {
+        await updateDoc(doc(db, "coupleTasks", task.id), { dueMs: newDueMs });
+      } else {
+        activeTasks = activeTasks.map(item => item.id === task.id ? { ...item, dueMs: newDueMs } : item);
+        saveLocal(activeTasks);
+        render();
+      }
+      showToast(`נדחה ל-${formatDateTime(newDueMs)}`);
+    }
+
+    async function toggleTaskDone(task) {
+      const nowMs = Date.now();
+      const willBeDone = !task.completed;
+      const doneAtLabel = willBeDone ? formatDateTime(nowMs) : "";
+
+      if (isCloudMode && db) {
+        await updateDoc(doc(db, "coupleTasks", task.id), {
+          completed: willBeDone,
+          completedAtMs: willBeDone ? nowMs : null,
+          completedAtLabel: doneAtLabel
+        });
+
+        if (willBeDone && task.repeat && task.repeat !== "none" && !task.spawnedNext) {
+          await updateDoc(doc(db, "coupleTasks", task.id), { spawnedNext: true });
+          const nextDueMs = computeNextOccurrenceMs(task.dueMs, task.repeat);
+          await addDoc(colRef, {
+            kind: task.kind,
+            title: task.title,
+            notes: task.notes || "",
+            category: task.category || "בית",
+            priority: task.priority || "normal",
+            fromPerson: task.fromPerson,
+            toPerson: task.toPerson,
+            dueMs: nextDueMs,
+            repeat: task.repeat,
+            customNotifyTime: task.customNotifyTime || "",
+            completed: false,
+            completedAtMs: null,
+            completedAtLabel: "",
+            spawnedNext: false
+          });
+          showToast(`בוצע! נוצר מופע חדש ל-${formatDateTime(nextDueMs)}`);
+          return;
+        }
+      } else {
+        activeTasks = activeTasks.map(item => {
+          if (item.id !== task.id) return item;
+          return {
+            ...item,
+            completed: willBeDone,
+            completedAtMs: willBeDone ? nowMs : null,
+            completedAtLabel: doneAtLabel
+          };
+        });
+        if (willBeDone && task.repeat && task.repeat !== "none" && !task.spawnedNext) {
+          activeTasks = activeTasks.map(item => item.id === task.id ? { ...item, spawnedNext: true } : item);
+          const nextDueMs = computeNextOccurrenceMs(task.dueMs, task.repeat);
+          activeTasks.push({
+            id: `task-${Date.now()}`,
+            kind: task.kind,
+            title: task.title,
+            notes: task.notes || "",
+            category: task.category || "בית",
+            priority: task.priority || "normal",
+            fromPerson: task.fromPerson,
+            toPerson: task.toPerson,
+            dueMs: nextDueMs,
+            repeat: task.repeat,
+            customNotifyTime: task.customNotifyTime || "",
+            completed: false,
+            completedAtMs: null,
+            completedAtLabel: "",
+            spawnedNext: false
+          });
+        }
+        saveLocal(activeTasks);
+        render();
+      }
+      showToast(willBeDone ? "סומן כבוצע ✓" : "הוחזר למצב פתוח");
+    }
+
+    document.getElementById("clearDoneBtn").addEventListener("click", async () => {
+      const doneItems = activeTasks.filter(t => t.completed);
+      if (!doneItems.length) {
+        showToast("אין פריטים שבוצעו למחיקה");
+        return;
+      }
+      if (isCloudMode && db) {
+        for (const t of doneItems) {
+          await deleteDoc(doc(db, "coupleTasks", t.id));
+        }
+      } else {
+        activeTasks = activeTasks.filter(t => !t.completed);
+        saveLocal(activeTasks);
+        render();
+      }
+      showToast(`נוקו ${doneItems.length} פריטים שבוצעו`);
+    });
+
+    function updateCounters() {
+      const now = Date.now();
+      const openTasks = activeTasks.filter(t => !t.completed);
+      document.getElementById("statOverdue").textContent = openTasks.filter(t => Number(t.dueMs) < now).length;
+      document.getElementById("statSaar").textContent = openTasks.filter(t => t.toPerson === "סער").length;
+      document.getElementById("statMaya").textContent = openTasks.filter(t => t.toPerson === "מאיה").length;
+      document.getElementById("statShared").textContent = openTasks.filter(t => t.toPerson === "משותף").length;
+    }
+
+    function render() {
+      updateCounters();
+      const listEl = document.getElementById("tasksList");
+      const searchTerm = document.getElementById("searchInput").value.trim().toLowerCase();
+      const now = Date.now();
+
+      const sorted = [...activeTasks].sort((a, b) => Number(a.dueMs) - Number(b.dueMs));
+      const filtered = sorted.filter((t) => {
+        const isOverdue = !t.completed && Number(t.dueMs) < now;
+        if (activeFilter === "mine" && !(t.toPerson === activePerson || t.toPerson === "משותף")) return false;
+        if (activeFilter === "to-saar" && t.toPerson !== "סער") return false;
+        if (activeFilter === "to-maya" && t.toPerson !== "מאיה") return false;
+        if (activeFilter === "to-shared" && t.toPerson !== "משותף") return false;
+        if (activeFilter === "task" && t.kind !== "task") return false;
+        if (activeFilter === "reminder" && t.kind !== "reminder") return false;
+        if (activeFilter === "overdue" && !isOverdue) return false;
+        if (activeFilter === "open" && t.completed) return false;
+        if (activeFilter === "done" && !t.completed) return false;
+
+        if (searchTerm) {
+          const hay = `${t.title || ""} ${t.notes || ""} ${t.category || ""} ${t.toPerson || ""}`.toLowerCase();
+          if (!hay.includes(searchTerm)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="task-card"><div class="task-due">אין משימות או תזכורות תואמות כרגע.</div></div>`;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      filtered.forEach((t) => {
+        const isOverdue = !t.completed && Number(t.dueMs) < now;
+        const isUrgent = t.priority === "urgent";
+        const card = document.createElement("div");
+        card.className = `task-card ${isOverdue ? "overdue" : ""} ${isUrgent ? "urgent-priority" : ""} ${t.completed ? "completed" : ""}`;
+
+        const kindText = t.kind === "reminder" ? "תזכורת" : "משימה";
+        const toClass = t.toPerson === "סער" ? "to-saar" : (t.toPerson === "מאיה" ? "to-maya" : "to-shared");
+        const routeText = `${t.fromPerson || "סער"} ← ${t.toPerson || "מאיה"}`;
+        const catBadge = t.category ? `<span class="badge cat-pill">${escapeHtml(t.category)}</span>` : "";
+        const repeatBadge = t.repeat && t.repeat !== "none"
+          ? `<span class="badge repeat">↻ ${escapeHtml(repeatLabels[t.repeat] || t.repeat)}</span>`
+          : "";
+        const urgentBadge = isUrgent && !t.completed
+          ? `<span class="badge urgent-pill">🔥 דחוף</span>`
+          : "";
+        const overdueBadge = isOverdue
+          ? `<span class="badge overdue-pill">באיחור</span>`
+          : "";
+        const notifLine = t.customNotifyTime
+          ? `<div class="task-notif-info">🔔 התראה נוספת ב-${escapeHtml(t.customNotifyTime)} + בשעת היעד</div>`
+          : `<div class="task-notif-info">🔔 התראה בשעת היעד</div>`;
+        const doneStamp = t.completed && t.completedAtLabel
+          ? `<div class="done-stamp">✓ בוצע ב-${escapeHtml(t.completedAtLabel)}</div>`
+          : "";
+
+        card.innerHTML = `
+          <button type="button" class="check-btn" title="סמן בוצע">${t.completed ? "✓" : ""}</button>
+          <div class="task-body">
+            <div class="task-badges">
+              <span class="badge">${kindText}</span>
+              <span class="badge ${toClass}">${escapeHtml(routeText)}</span>
+              ${catBadge}
+              ${repeatBadge}
+              ${urgentBadge}
+              ${overdueBadge}
+            </div>
+            <div class="task-title">${escapeHtml(t.title)}</div>
+            ${t.notes ? `<div class="task-notes">${escapeHtml(t.notes)}</div>` : ""}
+            <div class="task-due">מועד ביצוע: ${escapeHtml(formatDateTime(t.dueMs))}</div>
+            ${notifLine}
+            ${doneStamp}
+            <div class="card-actions">
+              ${!t.completed ? `<button type="button" class="mini-action-btn snooze-1h">דחה שעה</button>` : ""}
+              ${!t.completed ? `<button type="button" class="mini-action-btn snooze-1d">דחה למחר</button>` : ""}
+              <button type="button" class="mini-action-btn ics-btn">📲 ל-iPhone</button>
+              <button type="button" class="mini-action-btn del">מחק</button>
+            </div>
+          </div>
+        `;
+
+        card.querySelector(".check-btn").addEventListener("click", () => toggleTaskDone(t));
+        card.querySelector(".ics-btn").addEventListener("click", () => downloadTaskIcs(t));
+        const s1h = card.querySelector(".snooze-1h");
+        if (s1h) s1h.addEventListener("click", () => snoozeTask(t, 60));
+        const s1d = card.querySelector(".snooze-1d");
+        if (s1d) s1d.addEventListener("click", () => snoozeTask(t, 1440));
+
+        card.querySelector(".del").addEventListener("click", async () => {
+          if (isCloudMode && db) {
+            await deleteDoc(doc(db, "coupleTasks", t.id));
+          } else {
+            activeTasks = activeTasks.filter(item => item.id !== t.id);
+            saveLocal(activeTasks);
+            render();
+          }
+          showToast("נמחק");
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+    function checkNotifications() {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      const now = Date.now();
+      let firedMap = {};
+      try {
+        firedMap = JSON.parse(localStorage.getItem(FIRED_NOTIFS_KEY) || "{}");
+      } catch {
+        firedMap = {};
+      }
+
+      let changed = false;
+      activeTasks.forEach((t) => {
+        if (t.completed) return;
+
+        const dueKey = `${t.id}_due_${t.dueMs}`;
+        if (!firedMap[dueKey] && now >= Number(t.dueMs) && now - Number(t.dueMs) < 90000) {
+          new Notification(`${t.kind === "reminder" ? "תזכורת" : "משימה"} (${t.toPerson})`, {
+            body: `${t.title} • הגיע הזמן (${formatDateTime(t.dueMs)})`
+          });
+          firedMap[dueKey] = true;
+          changed = true;
+        }
+
+        if (t.customNotifyTime) {
+          const [hh, mm] = t.customNotifyTime.split(":").map(Number);
+          if (!Number.isNaN(hh) && !Number.isNaN(mm)) {
+            const customDate = new Date(Number(t.dueMs));
+            customDate.setHours(hh, mm, 0, 0);
+            const customMs = customDate.getTime();
+            const customKey = `${t.id}_custom_${customMs}`;
+            if (!firedMap[customKey] && now >= customMs && now - customMs < 90000) {
+              new Notification(`תזכורת מקדימה עבור ${t.toPerson}`, {
+                body: `${t.title} • מתוכנן ל-${formatDateTime(t.dueMs)}`
+              });
+              firedMap[customKey] = true;
+              changed = true;
+            }
+          }
+        }
+      });
+
+      if (changed) {
+        localStorage.setItem(FIRED_NOTIFS_KEY, JSON.stringify(firedMap));
+      }
+    }
+
+    if (isFirebaseConfigured) {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      colRef = collection(db, "coupleTasks");
+      isCloudMode = true;
+
+      const badge = document.getElementById("syncBadge");
+      badge.textContent = "חי • Live";
+      badge.classList.add("live");
+
+      onSnapshot(query(colRef, orderBy("dueMs", "asc")), (snap) => {
+        activeTasks = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+        checkNotifications();
+      });
+    } else {
+      activeTasks = loadLocal();
+      render();
+    }
+
+    document.getElementById("taskForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("taskTitle").value.trim();
+      const notes = document.getElementById("taskNotes").value.trim();
+      const fromPerson = document.getElementById("fromPerson").value;
+      const toPerson = document.getElementById("toPerson").value;
+      const priority = document.getElementById("priorityLevel").value;
+      const category = document.getElementById("categoryTag").value;
+      const dueVal = document.getElementById("dueDateTime").value;
+      const repeat = document.getElementById("repeatRule").value;
+      const customNotifyTime = document.getElementById("customNotifyTime").value;
+
+      if (!title || !dueVal) return;
+
+      const payload = {
+        kind: selectedKind,
+        title,
+        notes,
+        fromPerson,
+        toPerson,
+        priority,
+        category,
+        dueMs: new Date(dueVal).getTime(),
+        repeat,
+        customNotifyTime: customNotifyTime || "",
+        completed: false,
+        completedAtMs: null,
+        completedAtLabel: "",
+        spawnedNext: false
+      };
+
+      if (isCloudMode && colRef) {
+        await addDoc(colRef, payload);
+        showToast("נשמר ומסונכרן אצל שניכם");
+      } else {
+        activeTasks.push({ id: `task-${Date.now()}`, ...payload });
+        saveLocal(activeTasks);
+        render();
+        showToast("נשמר מקומית");
+      }
+
+      document.getElementById("taskTitle").value = "";
+      document.getElementById("taskNotes").value = "";
+      document.getElementById("customNotifyTime").value = "";
+    });
+
+    setInterval(() => {
+      render();
+      checkNotifications();
+    }, 20000);
+  </script>
+</body>
+</html>
