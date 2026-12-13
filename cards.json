@@ -10,10 +10,18 @@
       "url": "pages/barcelona.html"
     },
     {
+      "id": "couple-tasks",
+      "title": "משימות ותזכורות",
+      "subtitle": "משימות ותזכורות זוגיות, חזרתיות, התראות ומעקב ביצוע",
+      "badge": "חדש",
+      "badgeType": "default",
+      "url": "pages/tasks.html"
+    },
+    {
       "id": "shared-calendar",
       "title": "לוח שנה",
       "subtitle": "אירועים משותפים, סנכרון חי וייבוא מ-Apple Calendar",
-      "badge": "חדש",
+      "badge": "לוח שנה",
       "badgeType": "default",
       "url": "pages/calendar.html"
     },
