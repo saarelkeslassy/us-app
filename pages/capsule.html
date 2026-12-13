@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>קפסולת זמן ומשאלות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.64);
+      --tertiary: rgba(235, 235, 245, 0.36);
+      --separator: rgba(84, 84, 88, 0.38);
+      --pink: #ff375f;
+      --pink-soft: rgba(255, 55, 95, 0.16);
+      --purple: #bf5af2;
+      --purple-soft: rgba(191, 90, 242, 0.16);
+      --btn-text: #ffffff;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --tertiary: rgba(60, 60, 67, 0.38);
+      --separator: rgba(60, 60, 67, 0.18);
+      --pink: #d70040;
+      --pink-soft: rgba(215, 0, 64, 0.12);
+      --purple: #8944ab;
+      --purple-soft: rgba(137, 68, 171, 0.12);
+      --btn-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 40px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; }
+    .back-link { text-decoration: none; color: var(--pink); font-size: 1.05rem; font-weight: 500; }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--pink);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      border: 0.5px solid var(--separator);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active { background: var(--surface-2); color: var(--text); }
+
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 15px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ios-input, .ios-textarea, .ios-select {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .ios-textarea { min-height: 74px; resize: vertical; }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--pink);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .locked-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple);
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .unlocked-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--pink-soft);
+      color: var(--pink);
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--tertiary);
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <button class="pill-btn" id="themeBtn">Dark</button>
+    </div>
+
+    <h1>קפסולה ומשאלות</h1>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-mode="capsule">⏳ קפסולת זמן</button>
+      <button type="button" class="tab-btn" data-mode="wishlist">🎁 משאלות ורעיונות</button>
+    </div>
+
+    <!-- Capsule Mode -->
+    <div id="capsuleSection" style="display:flex;flex-direction:column;gap:14px;">
+      <form class="card" id="capsuleForm">
+        <input type="text" id="capTitle" class="ios-input" placeholder="כותרת הקפסולה (למשל: מכתב ליום הנישואין הבא)" required />
+        <label style="font-size:0.76rem;color:var(--secondary);font-weight:600;">תאריך שבו הקפסולה נפתחת</label>
+        <input type="date" id="capUnlockDate" class="ios-input" required />
+        <textarea id="capMessage" class="ios-textarea" placeholder="כתבו משהו שישמור עד התאריך הנבחר..." required></textarea>
+        <button type="submit" class="primary-btn">נעל בקפסולת הזמן</button>
+      </form>
+      <div id="capsuleList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+
+    <!-- Wishlist Mode -->
+    <div id="wishlistSection" style="display:none;flex-direction:column;gap:14px;">
+      <form class="card" id="wishForm">
+        <input type="text" id="wishTitle" class="ios-input" placeholder="משאלה / פריט / רעיון למתנה" required />
+        <select id="wishFor" class="ios-select">
+          <option value="למאיה">רעיון עבור מאיה</option>
+          <option value="לסער">רעיון עבור סער</option>
+          <option value="לשנינו">לשנינו / לבית</option>
+        </select>
+        <input type="text" id="wishNote" class="ios-input" placeholder="קישור או פרטים נוספים" />
+        <button type="submit" class="primary-btn">הוסף לרשימת המשאלות</button>
+      </form>
+      <div id="wishList" style="display:flex;flex-direction:column;gap:10px;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const THEME_KEY = "us_app_theme";
+    const ME_KEY = "us_app_active_person";
+    const firebaseConfig = {
+  apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+  authDomain: "us-app-77241.firebaseapp.com",
+  projectId: "us-app-77241",
+  storageBucket: "us-app-77241.firebasestorage.app",
+  messagingSenderId: "1005681816851",
+  appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+  measurementId: "G-HL1TP228T0"
+};
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "Dark" : "Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const mode = btn.dataset.mode;
+        document.getElementById("capsuleSection").style.display = mode === "capsule" ? "flex" : "none";
+        document.getElementById("wishlistSection").style.display = mode === "wishlist" ? "flex" : "none";
+      });
+    });
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const capCol = collection(db, "timeCapsules");
+    const wishCol = collection(db, "coupleWishlist");
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    onSnapshot(query(capCol, orderBy("unlockMs", "asc")), (snap) => {
+      const now = Date.now();
+      const listEl = document.getElementById("capsuleList");
+      listEl.innerHTML = "";
+      snap.docs.forEach((d) => {
+        const c = d.data();
+        const isUnlocked = now >= Number(c.unlockMs);
+        const unlockStr = new Date(Number(c.unlockMs)).toLocaleDateString("he-IL");
+        const box = document.createElement("div");
+        box.className = "card";
+        box.innerHTML = `
+          <span class="${isUnlocked ? "unlocked-pill" : "locked-pill"}">${isUnlocked ? "נפתחה • " + unlockStr : "נעולה עד " + unlockStr}</span>
+          <div style="font-size:1.05rem;font-weight:800;">${escapeHtml(c.title)}</div>
+          <div style="font-size:0.78rem;color:var(--secondary);">מאת: ${escapeHtml(c.author || "")}</div>
+          <div style="font-size:0.92rem;line-height:1.5;color:${isUnlocked ? "var(--text)" : "var(--tertiary)"};">
+            ${isUnlocked ? escapeHtml(c.message) : "🔒 התוכן סגור עד תאריך הפתיחה"}
+          </div>
+          <button type="button" class="del-btn">מחק</button>
+        `;
+        box.querySelector(".del-btn").addEventListener("click", () => deleteDoc(doc(db, "timeCapsules", d.id)));
+        listEl.appendChild(box);
+      });
+    });
+
+    document.getElementById("capsuleForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("capTitle").value.trim();
+      const dateVal = document.getElementById("capUnlockDate").value;
+      const message = document.getElementById("capMessage").value.trim();
+      if (!title || !dateVal || !message) return;
+      const unlockMs = new Date(`${dateVal}T00:00:00`).getTime();
+      const author = localStorage.getItem(ME_KEY) || "סער";
+      await addDoc(capCol, { title, unlockMs, message, author, createdAtMs: Date.now() });
+      e.target.reset();
+    });
+
+    onSnapshot(query(wishCol, orderBy("createdAtMs", "desc")), (snap) => {
+      const listEl = document.getElementById("wishList");
+      listEl.innerHTML = "";
+      snap.docs.forEach((d) => {
+        const w = d.data();
+        const box = document.createElement("div");
+        box.className = "card";
+        box.innerHTML = `
+          <span class="unlocked-pill">${escapeHtml(w.forWho || "לשנינו")}</span>
+          <div style="font-size:1.02rem;font-weight:700;">${escapeHtml(w.title)}</div>
+          ${w.note ? `<div style="font-size:0.86rem;color:var(--secondary);">${escapeHtml(w.note)}</div>` : ""}
+          <button type="button" class="del-btn">מחק</button>
+        `;
+        box.querySelector(".del-btn").addEventListener("click", () => deleteDoc(doc(db, "coupleWishlist", d.id)));
+        listEl.appendChild(box);
+      });
+    });
+
+    document.getElementById("wishForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("wishTitle").value.trim();
+      const forWho = document.getElementById("wishFor").value;
+      const note = document.getElementById("wishNote").value.trim();
+      if (!title) return;
+      await addDoc(wishCol, { title, forWho, note, createdAtMs: Date.now() });
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

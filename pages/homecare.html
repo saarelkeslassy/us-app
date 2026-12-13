@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>תחזוקת בית וציוד</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.64);
+      --tertiary: rgba(235, 235, 245, 0.36);
+      --separator: rgba(84, 84, 88, 0.38);
+      --cyan: #32ade6;
+      --cyan-soft: rgba(50, 173, 230, 0.16);
+      --green: #30d158;
+      --amber: #ff9f0a;
+      --red: #ff453a;
+      --blue: #0a84ff;
+      --pink: #ff375f;
+      --btn-text: #000000;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --tertiary: rgba(60, 60, 67, 0.38);
+      --separator: rgba(60, 60, 67, 0.18);
+      --cyan: #007aff;
+      --cyan-soft: rgba(0, 122, 255, 0.12);
+      --green: #1e8e3e;
+      --amber: #c93400;
+      --red: #d70015;
+      --blue: #007aff;
+      --pink: #d70040;
+      --btn-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 40px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; }
+    .back-link { text-decoration: none; color: var(--cyan); font-size: 1.05rem; font-weight: 500; }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--cyan);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .title-row { display: flex; align-items: center; justify-content: space-between; }
+    h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; }
+
+    .sync-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(48, 209, 88, 0.16);
+      color: var(--green);
+    }
+
+    /* Fairness & Freshness Bar */
+    .fairness-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fairness-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .score-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .score-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .score-num { font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .score-num.saar { color: var(--blue); }
+    .score-num.maya { color: var(--pink); }
+    .score-lbl { font-size: 0.72rem; color: var(--secondary); font-weight: 600; }
+
+    .caption {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--secondary);
+      padding-inline: 10px;
+      margin-bottom: 6px;
+    }
+
+    .grouped {
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 0.5px solid var(--separator);
+    }
+
+    .care-row {
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .care-row:not(:last-child) { border-bottom: 0.5px solid var(--separator); }
+
+    .status-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .status-dot.fresh { background: var(--green); }
+    .status-dot.soon { background: var(--amber); }
+    .status-dot.due { background: var(--red); }
+
+    .care-title { font-size: 0.98rem; font-weight: 700; }
+    .care-meta { font-size: 0.78rem; color: var(--secondary); margin-top: 3px; }
+
+    .done-today-btn {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .done-today-btn:active { opacity: 0.75; }
+
+    .composer-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 15px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; }
+
+    .ios-input, .ios-select {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--cyan);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <button class="pill-btn" id="themeBtn">Dark</button>
+    </div>
+
+    <div class="title-row">
+      <h1>תחזוקת בית</h1>
+      <span class="sync-badge">חי • Live</span>
+    </div>
+
+    <!-- Nipto-inspired Fairness & Freshness Tracker -->
+    <div class="fairness-card">
+      <div class="fairness-top">
+        <span>מד רעננות והוגנות ביתית</span>
+        <span id="freshnessSummary" style="color:var(--green)">טוען...</span>
+      </div>
+      <div class="score-pills">
+        <div class="score-box">
+          <div class="score-num saar" id="saarPoints">0</div>
+          <div class="score-lbl">נקודות סער</div>
+        </div>
+        <div class="score-box">
+          <div class="score-num maya" id="mayaPoints">0</div>
+          <div class="score-lbl">נקודות מאיה</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="caption">מתי עשינו את זה לאחרונה?</div>
+      <div class="grouped" id="careList"></div>
+    </div>
+
+    <div>
+      <div class="caption">הוספת משימת תחזוקה קבועה לבית</div>
+      <form class="composer-card" id="careForm">
+        <div class="row-2">
+          <input type="text" id="careTitle" class="ios-input" placeholder="שם הפעולה (למשל: החלפת מצעים)" required />
+          <input type="number" id="careInterval" class="ios-input" value="14" min="1" max="365" placeholder="כל כמה ימים" required />
+        </div>
+        <select id="carePoints" class="ios-select">
+          <option value="1">משקל קל (1 נק׳)</option>
+          <option value="2" selected>משקל בינוני (2 נק׳)</option>
+          <option value="3">תחזוקה מקיפה (3 נק׳)</option>
+        </select>
+        <button type="submit" class="primary-btn">הוסף למעקב הבית</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const THEME_KEY = "us_app_theme";
+    const ME_KEY = "us_app_active_person";
+    const firebaseConfig = {
+  apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+  authDomain: "us-app-77241.firebaseapp.com",
+  projectId: "us-app-77241",
+  storageBucket: "us-app-77241.firebasestorage.app",
+  messagingSenderId: "1005681816851",
+  appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+  measurementId: "G-HL1TP228T0"
+};
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "Dark" : "Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+
+    const starterCare = [
+      { id: "care-cat-litter", title: "ניקוי והחלפת חול לחתולה", intervalDays: 3, points: 2 },
+      { id: "care-roborock", title: "ריקון וניקוי חיישנים לרובוט השואב", intervalDays: 5, points: 2 },
+      { id: "care-espresso", title: "ניקוי והסרת אבנית למכונת האספרסו", intervalDays: 14, points: 2 },
+      { id: "care-dishwasher", title: "ניקוי פילטר והפעלת ניקוי למדיח", intervalDays: 21, points: 2 },
+      { id: "care-sheets", title: "החלפת מצעים ומגבות", intervalDays: 7, points: 2 }
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colRef = collection(db, "homeCareItems");
+    const logRef = collection(db, "homeCareLogs");
+
+    let customItems = [];
+    let stateMap = {};
+    let totalSaar = 0;
+    let totalMaya = 0;
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function render() {
+      const all = [
+        ...starterCare.map(x => ({ ...x, isStarter: true })),
+        ...customItems.map(x => ({ ...x, isStarter: false }))
+      ];
+
+      const now = Date.now();
+      let freshCount = 0;
+      let dueCount = 0;
+
+      const enriched = all.map((it) => {
+        const st = stateMap[it.id] || {};
+        const lastMs = Number(st.lastDoneMs || 0);
+        const daysSince = lastMs ? Math.floor((now - lastMs) / 86400000) : 999;
+        const interval = Number(it.intervalDays) || 7;
+        let dotClass = "due";
+        let statusText = lastMs ? `לפני ${daysSince} ימים (כל ${interval} י׳)` : `טרם תועד • כל ${interval} י׳`;
+
+        if (lastMs && daysSince <= interval * 0.75) {
+          dotClass = "fresh";
+          freshCount++;
+        } else if (lastMs && daysSince <= interval) {
+          dotClass = "soon";
+        } else {
+          dueCount++;
+        }
+
+        return { ...it, dotClass, statusText, lastBy: st.lastBy || "" };
+      });
+
+      document.getElementById("saarPoints").textContent = String(totalSaar);
+      document.getElementById("mayaPoints").textContent = String(totalMaya);
+      document.getElementById("freshnessSummary").textContent = dueCount > 0
+        ? `${dueCount} דורשים טיפול • ${freshCount} רעננים`
+        : `הכל רענן ומתוחזק ✓`;
+
+      const listEl = document.getElementById("careList");
+      listEl.innerHTML = "";
+
+      enriched.forEach((it) => {
+        const row = document.createElement("div");
+        row.className = "care-row";
+        row.innerHTML = `
+          <div style="display:flex;align-items:flex-start;gap:10px;flex:1;min-width:0;">
+            <span class="status-dot ${it.dotClass}"></span>
+            <div>
+              <div class="care-title">${escapeHtml(it.title)}</div>
+              <div class="care-meta">${escapeHtml(it.statusText)} ${it.lastBy ? "• אחרון: " + escapeHtml(it.lastBy) : ""}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="done-today-btn">בוצע היום (+${it.points || 2})</button>
+            ${!it.isStarter ? `<button type="button" class="del-btn">מחק</button>` : ""}
+          </div>
+        `;
+
+        row.querySelector(".done-today-btn").addEventListener("click", async () => {
+          const who = localStorage.getItem(ME_KEY) || "סער";
+          const pts = Number(it.points) || 2;
+          await setDoc(doc(db, "homeCareItems", `state_${it.id}`), {
+            stateForId: it.id,
+            lastDoneMs: Date.now(),
+            lastBy: who
+          }, { merge: true });
+          await addDoc(logRef, { who, points: pts, createdAtMs: Date.now() });
+        });
+
+        const delBtn = row.querySelector(".del-btn");
+        if (delBtn) delBtn.addEventListener("click", () => deleteDoc(doc(db, "homeCareItems", it.id)));
+        listEl.appendChild(row);
+      });
+    }
+
+    onSnapshot(colRef, (snap) => {
+      const nextState = {};
+      const nextCustom = [];
+      snap.docs.forEach((d) => {
+        const data = d.data();
+        if (data.stateForId) nextState[data.stateForId] = data;
+        else if (data.title) nextCustom.push({ id: d.id, ...data });
+      });
+      stateMap = nextState;
+      customItems = nextCustom;
+      render();
+    });
+
+    onSnapshot(logRef, (snap) => {
+      let s = 0, m = 0;
+      snap.docs.forEach((d) => {
+        const data = d.data();
+        if (data.who === "מאיה") m += Number(data.points) || 0;
+        else s += Number(data.points) || 0;
+      });
+      totalSaar = s;
+      totalMaya = m;
+      render();
+    });
+
+    document.getElementById("careForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = document.getElementById("careTitle").value.trim();
+      const intervalDays = parseInt(document.getElementById("careInterval").value, 10) || 7;
+      const points = parseInt(document.getElementById("carePoints").value, 10) || 2;
+      if (!title) return;
+      await addDoc(colRef, { title, intervalDays, points, createdAtMs: Date.now() });
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>תפריט שבועי וקניות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --surface: #1c1c1e;
+      --surface-2: #2c2c2e;
+      --text: #ffffff;
+      --secondary: rgba(235, 235, 245, 0.64);
+      --tertiary: rgba(235, 235, 245, 0.36);
+      --separator: rgba(84, 84, 88, 0.38);
+      --green: #30d158;
+      --green-soft: rgba(48, 209, 88, 0.16);
+      --btn-text: #000000;
+    }
+
+    html[data-theme="normal"] {
+      --bg: #f2f2f7;
+      --surface: #ffffff;
+      --surface-2: #e5e5ea;
+      --text: #000000;
+      --secondary: rgba(60, 60, 67, 0.68);
+      --tertiary: rgba(60, 60, 67, 0.38);
+      --separator: rgba(60, 60, 67, 0.18);
+      --green: #1e8e3e;
+      --green-soft: rgba(30, 142, 62, 0.12);
+      --btn-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Heebo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 40px);
+      display: flex;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .nav-bar { display: flex; justify-content: space-between; align-items: center; }
+    .back-link { text-decoration: none; color: var(--green); font-size: 1.05rem; font-weight: 500; }
+
+    .pill-btn {
+      background: var(--surface-2);
+      color: var(--green);
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .title-row { display: flex; align-items: center; justify-content: space-between; }
+    h1 { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.025em; }
+
+    .sync-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .grouped {
+      background: var(--surface);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 0.5px solid var(--separator);
+    }
+
+    .meal-row {
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .meal-row:not(:last-child) { border-bottom: 0.5px solid var(--separator); }
+
+    .meal-day { font-size: 0.75rem; font-weight: 800; color: var(--green); }
+    .meal-name { font-size: 1rem; font-weight: 700; margin-top: 2px; }
+    .meal-ing { font-size: 0.78rem; color: var(--secondary); margin-top: 2px; }
+
+    .push-shop-btn {
+      background: var(--green-soft);
+      color: var(--green);
+      border: none;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .composer-card {
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 15px;
+      border: 0.5px solid var(--separator);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; }
+
+    .ios-input, .ios-select, .ios-textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .ios-textarea { min-height: 64px; resize: vertical; }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--green);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      font-size: 0.82rem;
+      color: var(--green);
+      text-align: center;
+      min-height: 18px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <a href="../index.html" class="back-link">› הראשי</a>
+      <button class="pill-btn" id="themeBtn">Dark</button>
+    </div>
+
+    <div class="title-row">
+      <h1>תפריט שבועי</h1>
+      <span class="sync-badge">חי • Live</span>
+    </div>
+
+    <div class="grouped" id="mealsList"></div>
+
+    <form class="composer-card" id="mealForm">
+      <div class="row-2">
+        <select id="mDay" class="ios-select">
+          <option value="ראשון">ראשון</option>
+          <option value="שני">שני</option>
+          <option value="שלישי">שלישי</option>
+          <option value="רביעי">רביעי</option>
+          <option value="חמישי">חמישי</option>
+          <option value="שישי">שישי</option>
+          <option value="שבת">שבת</option>
+        </select>
+        <input type="text" id="mTitle" class="ios-input" placeholder="מה אוכלים? (למשל: אמטריצ׳יאנה)" required />
+      </div>
+      <textarea id="mIngredients" class="ios-textarea" placeholder="מצרכים להעברה מהירה לקניות (שורה לכל מצרך)"></textarea>
+      <button type="submit" class="primary-btn">שבץ בתפריט השבועי</button>
+      <div class="toast" id="toastMsg"></div>
+    </form>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const THEME_KEY = "us_app_theme";
+    const ME_KEY = "us_app_active_person";
+    const firebaseConfig = {
+  apiKey: "AIzaSyBmyqPI8Dsd_7FRW_EKWl3hNREw_z20FkY",
+  authDomain: "us-app-77241.firebaseapp.com",
+  projectId: "us-app-77241",
+  storageBucket: "us-app-77241.firebasestorage.app",
+  messagingSenderId: "1005681816851",
+  appId: "1:1005681816851:web:addb086f23096a75e3d6e6",
+  measurementId: "G-HL1TP228T0"
+};
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem(THEME_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "Dark" : "Normal";
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "normal" : "dark");
+    });
+
+    const days = ["ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שבת"];
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const mealCol = collection(db, "weeklyMeals");
+    const grocCol = collection(db, "sharedGroceries");
+
+    let mealDocs = {};
+
+    function showToast(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2600);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function render() {
+      const listEl = document.getElementById("mealsList");
+      listEl.innerHTML = "";
+
+      days.forEach((d) => {
+        const entry = mealDocs[d] || { title: "טרם שובצה מנה", ingredients: [] };
+        const row = document.createElement("div");
+        row.className = "meal-row";
+        row.innerHTML = `
+          <div>
+            <div class="meal-day">יום ${escapeHtml(d)}</div>
+            <div class="meal-name">${escapeHtml(entry.title)}</div>
+            ${entry.ingredients && entry.ingredients.length ? `<div class="meal-ing">מצרכים: ${escapeHtml(entry.ingredients.join(", "))}</div>` : ""}
+          </div>
+          ${entry.ingredients && entry.ingredients.length ? `<button type="button" class="push-shop-btn">+ לקניות</button>` : ""}
+        `;
+        const btn = row.querySelector(".push-shop-btn");
+        if (btn) {
+          btn.addEventListener("click", async () => {
+            const addedBy = localStorage.getItem(ME_KEY) || "סער";
+            for (const ing of entry.ingredients) {
+              await addDoc(grocCol, {
+                name: ing,
+                category: "מזווה ופסטה",
+                addedBy,
+                checked: false,
+                createdAtMs: Date.now()
+              });
+            }
+            showToast(`הועברו ${entry.ingredients.length} מצרכים לרשימת הקניות ✓`);
+          });
+        }
+        listEl.appendChild(row);
+      });
+    }
+
+    onSnapshot(mealCol, (snap) => {
+      const next = {};
+      snap.docs.forEach((docSnap) => {
+        const data = docSnap.data();
+        if (data.day) next[data.day] = data;
+      });
+      mealDocs = next;
+      render();
+    });
+
+    document.getElementById("mealForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const day = document.getElementById("mDay").value;
+      const title = document.getElementById("mTitle").value.trim();
+      const ingredients = document.getElementById("mIngredients").value
+        .split("\n").map(s => s.trim()).filter(Boolean);
+      if (!title) return;
+      await setDoc(doc(db, "weeklyMeals", `day_${day}`), { day, title, ingredients, updatedAtMs: Date.now() });
+      document.getElementById("mTitle").value = "";
+      document.getElementById("mIngredients").value = "";
+      showToast(`התפריט ליום ${day} עודכן`);
+    });
+  </script>
+</body>
+</html>
