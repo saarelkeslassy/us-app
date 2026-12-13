@@ -10,9 +10,17 @@
       "url": "pages/barcelona.html"
     },
     {
+      "id": "shared-calendar",
+      "title": "לוח שנה",
+      "subtitle": "אירועים משותפים, סנכרון חי וייבוא מ-Apple Calendar",
+      "badge": "חדש",
+      "badgeType": "default",
+      "url": "pages/calendar.html"
+    },
+    {
       "id": "recipes-book",
       "title": "מתכונים",
-      "subtitle": "אמטריצ׳יאנה, ערמונים ופיסטוקים קלויים וגישה לספר המלא",
+      "subtitle": "אמטריצ׳יאנה, חרירה, ראמן וספר המתכונים המלא",
       "badge": "מתעדכן",
       "badgeType": "default",
       "url": "pages/recipes.html"
@@ -29,7 +37,7 @@
       "id": "couple-notes",
       "title": "פתק זוגי",
       "subtitle": "הודעות, תזכורות קטנות והפתעות שמשאירים אחד לשנייה",
-      "badge": "חדש",
+      "badge": "חי",
       "badgeType": "default",
       "url": "pages/notes.html"
     },
@@ -37,7 +45,7 @@
       "id": "wine-picks",
       "title": "המלצות יין",
       "subtitle": "לבן ורוזה יבשים, קלילים, חדים ומינרליים עם חמיצות גבוהה",
-      "badge": "חדש",
+      "badge": "יין",
       "badgeType": "default",
       "url": "pages/wines.html"
     }
