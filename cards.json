@@ -4,7 +4,7 @@
     {
       "id": "barcelona-2026",
       "title": "ברצלונה 2026",
-      "subtitle": "ספירה לאחור ל-17.12 (10:05) • צ׳קליסט אריזה ומקומות",
+      "subtitle": "ספירה לאחור ל-17.12 (10:05) • צ׳קליסט אריזה ועוגנים",
       "badge": "חי עכשיו",
       "badgeType": "live",
       "url": "pages/barcelona.html"
@@ -18,6 +18,38 @@
       "url": "pages/tasks.html"
     },
     {
+      "id": "home-care",
+      "title": "תחזוקת בית וציוד",
+      "subtitle": "מד רעננות (Sweepy), ניקוד הוגנות (Nipto) והתראות תחזוקה",
+      "badge": "חדש",
+      "badgeType": "default",
+      "url": "pages/homecare.html"
+    },
+    {
+      "id": "meal-plan",
+      "title": "תפריט שבועי וקניות",
+      "subtitle": "לוח ארוחות שבועי (Cozi) + העברת מצרכים ישירה לסופר",
+      "badge": "חדש",
+      "badgeType": "default",
+      "url": "pages/meals.html"
+    },
+    {
+      "id": "time-capsule",
+      "title": "קפסולת זמן ומשאלות",
+      "subtitle": "מכתבים שנפתחים בתאריך עתידי + רשימת משאלות ומתנות",
+      "badge": "חדש",
+      "badgeType": "default",
+      "url": "pages/capsule.html"
+    },
+    {
+      "id": "weekly-workouts",
+      "title": "תוכנית אימונים שבועית",
+      "subtitle": "האימונים האישיים שלי + האימונים הזוגיים של סער ומאיה",
+      "badge": "אימונים",
+      "badgeType": "default",
+      "url": "pages/workouts.html"
+    },
+    {
       "id": "shared-groceries",
       "title": "רשימת קניות לבית",
       "subtitle": "סנכרון מיידי בסופר לפי מחלקות • ניקוי מסומנים בקליק",
@@ -29,7 +61,7 @@
       "id": "date-night",
       "title": "דייטים, מסעדות וצפייה",
       "subtitle": "ברי יין ומסעדות בת״א, רשימת סרטים/סדרות והגרלת ערב",
-      "badge": "חדש",
+      "badge": "דייטים",
       "badgeType": "default",
       "url": "pages/dates.html"
     },
@@ -37,7 +69,7 @@
       "id": "shared-expenses",
       "title": "הוצאות משותפות",
       "subtitle": "מעקב הוצאות בית וטיולים, חלוקה אוטומטית ומאזן חי",
-      "badge": "חדש",
+      "badge": "הוצאות",
       "badgeType": "default",
       "url": "pages/expenses.html"
     },
@@ -45,7 +77,7 @@
       "id": "daily-pulse",
       "title": "דופק זוגי ושאלה יומית",
       "subtitle": "פינג מהיר אחד לשנייה + שאלה יומית שנפתחת רק כששניכם עונים",
-      "badge": "חדש",
+      "badge": "דופק",
       "badgeType": "default",
       "url": "pages/pulse.html"
     },
